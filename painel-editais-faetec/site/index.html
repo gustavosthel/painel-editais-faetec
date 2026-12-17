@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscrições editais FAETEC 2027.1</title>
+<meta name="description" content="Inscritos, vagas e candidatos por vaga dos editais de ingresso FAETEC 2027.1, com filtros por edital, nível de ensino, unidade, curso e turno.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f4f9,#090c16);--card:light-dark(#fff,#111628);--ink:light-dark(#121621,#eceff7);--mut:light-dark(#5b6374,#9aa3b8);--line:light-dark(#e3e7f0,#242b42);--track:light-dark(#eef1f7,#1a2036);--sel:light-dark(#e8f0fd,#1b2a4d);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--gr:light-dark(#b7becd,#4a5268);--gr2:light-dark(#5b6374,#8a93a8);
+--t1:light-dark(#257de0,#338ced);--t2:light-dark(#00b894,#00a888);--t3:light-dark(#6a4ce2,#9887ef);--t4:light-dark(#f2a600,#d28e05);--t5:light-dark(#ee7fac,#e24d8b);
+--top:#0b2f9f;--warn:light-dark(#b42318,#ff8a7a);--ok:light-dark(#0d7a4f,#4fd39b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif}
+.wrap{max-width:1560px;margin:0 auto;padding:0 24px}
+@media(min-width:1760px){.wrap{max-width:2360px;padding:0 36px}}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.scroll{overflow-x:auto}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--top);color:#fff;padding:16px 0 24px}
+.bar0{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;font-size:14px;color:#dbe4ff;margin-bottom:18px}
+.bar0 b{font:600 15px "Space Grotesk",sans-serif;color:#fff}
+.hl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px 48px;align-items:end}
+.hero h1{font-size:clamp(28px,2.9vw,50px);line-height:1.05;margin:0;font-weight:700}
+.hero p{margin:0;color:#dbe4ff;font-size:17px;max-width:62ch}
+@media(max-width:900px){.hl{grid-template-columns:1fr}}
+</style>
+<header class="hero"><div class="wrap">
+<div class="bar0"><b>FAETEC · Ingresso 2027.1</b><span id="upd">Carregando dados…</span></div>
+<div class="hl"><h1 id="headline">Inscrições nos editais de ingresso 2027.1</h1><p id="sub">Inscritos e vagas dos 10 editais, por unidade, curso e turno.</p></div>
+</div></header>
+
+<style>
+.fbar{background:var(--card);border-bottom:1px solid var(--line);z-index:20}
+@media(min-width:900px){.fbar{position:sticky;top:0;box-shadow:0 4px 14px light-dark(#0b1a400d,#0005)}}
+.fbar .wrap{padding-block:12px;display:flex;flex-direction:column;gap:10px}
+.frow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}
+.frow .srch{grid-column:span 2}
+@media(min-width:1200px){.frow{grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.4fr)}.frow .srch{grid-column:auto}}
+.ftog{display:none}
+@media(max-width:600px){.frow{grid-template-columns:1fr 1fr}.frow .srch{grid-column:1/-1}
+.ftog{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 12px;font-weight:600;cursor:pointer}
+.ftog svg{width:16px;height:16px}.ftog[aria-expanded=true] svg{transform:rotate(180deg)}
+.fbar.closed .frow{display:none}}
+.srch{position:relative}
+.srch input{width:100%;height:48px;font-size:16px;padding:18px 12px 4px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.srch label{position:absolute;left:12px;top:5px;font-size:11.5px;color:var(--mut);pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--sel);border:0;border-radius:999px;padding:5px 6px 5px 11px;cursor:pointer;min-height:32px}
+.chip b{font-weight:600}.chip span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:14px;line-height:1}
+.chip:hover span{background:var(--line)}
+.clear{border:0;background:none;color:var(--s1);font-weight:600;cursor:pointer;padding:6px 8px;min-height:32px}
+/* dropdown */
+.dd{position:relative}
+.ddb{width:100%;height:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 10px 4px 12px;cursor:pointer}
+.ddb:hover{border-color:var(--mut)}
+.dd.act .ddb{border-color:var(--s1);background:var(--sel)}
+.ddb .l{font-size:11.5px;color:var(--mut);display:block;line-height:1.3}
+.ddb .v{display:block;font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.ddb svg{width:16px;height:16px;transition:transform .15s}
+.ddb[aria-expanded=true] svg{transform:rotate(180deg)}
+.dd.sm .ddb{height:40px;padding:2px 8px 2px 10px}.dd.sm .ddb .l{display:none}.dd.sm .ddb .v{font-size:13.5px}
+.ddp{position:absolute;top:calc(100% + 6px);left:0;min-width:max(100%,280px);max-width:min(420px,92vw);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px light-dark(#0b1a4026,#000a);z-index:30;display:flex;flex-direction:column;max-height:min(440px,70vh)}
+.dd.sm .ddp{min-width:max(100%,220px)}
+.ddp.right{left:auto;right:0}
+.ddp[hidden]{display:none}
+.ddh{display:none}
+.dds{margin:8px;height:44px;padding:8px 10px;font-size:16px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+.ddo{overflow:auto;padding:4px 6px 6px;flex:1}
+.opt{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 8px;border-radius:6px;cursor:pointer;font-size:14.5px;line-height:1.3;min-height:40px}
+.opt:hover,.opt:focus{background:var(--track);outline:none}
+.opt:focus-visible{outline:2px solid var(--s1);outline-offset:-2px}
+.opt .ck{width:18px;height:18px;border:2px solid var(--mut);border-radius:4px;display:grid;place-items:center}
+.dd.single .opt .ck{border-radius:50%}
+.opt[aria-selected=true] .ck{background:var(--s1);border-color:var(--s1)}
+.opt[aria-selected=true] .ck::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.dd.single .opt[aria-selected=true] .ck::after{width:6px;height:6px;border:0;border-radius:50%;background:#fff;transform:none}
+.opt .c{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.opt.zero{opacity:.45}
+.ddf{display:flex;justify-content:space-between;gap:8px;padding:8px;border-top:1px solid var(--line)}
+.ddf button{border:0;background:none;padding:8px 12px;border-radius:6px;cursor:pointer;font-weight:600;min-height:40px}
+.ddf .ok{background:var(--s1);color:#fff}.ddf .cl{color:var(--s1)}
+.none{padding:14px 10px;color:var(--mut);font-size:14px}
+@media(max-width:600px){.ddh{display:block;padding:12px 14px 0;font-weight:600}.ddp{position:fixed;left:8px!important;right:8px!important;top:auto;bottom:8px;max-width:none;min-width:0;max-height:75vh}}
+</style>
+<nav class="fbar closed" id="fbar" aria-label="Filtros"><div class="wrap">
+<button type="button" class="ftog" id="ftog" aria-expanded="false" aria-controls="filters"><span id="ftogL">Filtros</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="frow" id="filters"></div>
+<div class="chips" id="chips"></div>
+</div></nav>
+
+<style>
+.dash{display:grid;gap:18px;margin:18px 0 0;grid-template-columns:minmax(0,1fr);
+grid-template-areas:"kpi" "ed" "cv" "ni" "tu" "si" "un" "cu" "of" "ev" "tb"}
+@media(min-width:760px){.dash{grid-template-columns:repeat(2,minmax(0,1fr));
+grid-template-areas:"kpi kpi" "ed ed" "cv ni" "tu si" "un cu" "of of" "ev ev" "tb tb"}}
+@media(min-width:1180px){.dash{grid-template-columns:repeat(12,minmax(0,1fr));
+grid-template-areas:
+"kpi kpi kpi kpi kpi kpi kpi kpi kpi kpi kpi kpi"
+"ed ed ed ed ed ed ed cv cv cv cv cv"
+"ni ni ni ni ni ni ni tu tu tu tu tu"
+"ni ni ni ni ni ni ni si si si si si"
+"un un un un un un cu cu cu cu cu cu"
+"of of of of of of ev ev ev ev ev ev"
+"tb tb tb tb tb tb tb tb tb tb tb tb"}}
+@media(min-width:1760px){.dash{gap:22px;
+grid-template-areas:
+"kpi kpi kpi kpi kpi kpi kpi kpi kpi kpi kpi kpi"
+"ed ed ed ed ed cv cv cv ni ni ni ni"
+"tu tu tu tu un un un un cu cu cu cu"
+"si si si si un un un un cu cu cu cu"
+"of of of of of of ev ev ev ev ev ev"
+"tb tb tb tb tb tb tb tb tb tb tb tb"}}
+.kp{grid-area:kpi;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:inherit}
+@media(max-width:1100px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.kp{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px light-dark(#0b1a4012,#0000);display:flex;flex-direction:column;container-type:inline-size}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px}
+.ch h2{font-size:19px;line-height:1.2;margin:0;font-weight:600}
+.ch .hint{color:var(--mut);font-size:13.5px;margin:3px 0 0}
+.ch .tools{display:flex;gap:10px;align-items:center}
+.ch .dd{width:200px}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.sc .body{flex:1 1 0;min-height:var(--mh,420px);overflow:auto;margin:0 -8px;padding:0 8px;scrollbar-width:thin;scrollbar-color:var(--gr) transparent}
+@media(max-width:759px){.sc .body{flex:none;height:440px;min-height:0}}
+.kpi{padding:16px 18px}
+.kpi .l{font-size:13.5px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.kpi .l i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.kpi .num{font-size:clamp(28px,2.4vw,42px);line-height:1.1;font-weight:700;display:block;margin:4px 0 2px}
+.kpi .d{font-size:13.5px;color:var(--mut)}
+.kpi .d.up{color:var(--ok);font-weight:500}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* barras */
+.hb{display:grid;gap:1px;align-content:start}
+.hb.fill{display:flex;flex-direction:column;justify-content:space-around;flex:1}
+.hr{display:grid;grid-template-columns:minmax(0,var(--lw,12em)) minmax(0,1fr);gap:4px 14px;align-items:center;padding:5px 8px;border-radius:8px;border:0;background:none;text-align:left;width:100%}
+button.hr{cursor:pointer}button.hr:hover{background:var(--track)}
+.hr.on{background:var(--sel)}
+.hr .nm{font-size:14px;line-height:1.25}.hr .nm b{display:block;font-weight:600;font-size:14px}.hr .nm small{color:var(--mut);font-size:12.5px}
+.tr{display:grid;gap:3px}
+.bl{display:flex;align-items:center;gap:8px;height:16px}
+.b{height:100%;border-radius:0 4px 4px 0;flex:none;min-width:3px}
+.b.s1{background:var(--s1)}.b.s2{background:var(--s2)}.b.g{background:var(--gr)}
+.b.over{background:linear-gradient(90deg,var(--s1) 80%,transparent)}
+.bv{font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bv small{font-weight:400;color:var(--mut)}
+.nodata{color:var(--mut);font-size:14px;padding:10px 8px}
+@container (max-width:430px){.hr{grid-template-columns:minmax(0,1fr)}}
+.tt{position:fixed;z-index:40;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:6px;max-width:300px;display:none}
+.tt b{display:block}
+/* rosca */
+.dn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+@container (min-width:520px){.dn{flex-direction:row;justify-content:space-evenly}}
+.dn svg{width:clamp(170px,42cqi,230px);height:auto;flex:none;overflow:visible}
+.dn svg path{cursor:pointer;transition:opacity .15s}
+.dn svg.has-on path:not(.on){opacity:.35}
+.dn .c1{font:700 26px "Space Grotesk",sans-serif;fill:var(--ink)}.dn .c2{font:13px Inter,sans-serif;fill:var(--mut)}
+.lg{display:grid;gap:2px;width:100%;max-width:340px}
+.lg button{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;border:0;background:none;padding:7px 8px;border-radius:7px;cursor:pointer;text-align:left;font-size:14px}
+.lg button:hover{background:var(--track)}.lg button.on{background:var(--sel)}
+.lg i{width:12px;height:12px;border-radius:3px}
+.lg b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.lg small{color:var(--mut);font-size:12.5px;width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+/* evolução */
+#histBox{flex:1;min-height:240px;position:relative}
+#hist{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hist text{fill:var(--mut);font:12px Inter,sans-serif}
+#hist text.lab{fill:var(--ink);font-weight:600;font-size:13px}
+.empty{color:var(--mut);font-size:15px;padding:18px;border:1px dashed var(--line);border-radius:8px;margin:0}
+</style>
+<main class="wrap">
+<div class="dash">
+
+<div class="kp">
+<div class="card kpi"><span class="l"><i style="background:var(--s1)"></i>Inscritos</span><span class="num" id="kIns">—</span><span class="d" id="kInsD"></span></div>
+<div class="card kpi"><span class="l"><i style="background:var(--s2)"></i>Vagas</span><span class="num" id="kVag">—</span><span class="d" id="kVagD"></span></div>
+<div class="card kpi"><span class="l">Candidatos por vaga</span><span class="num" id="kCv">—</span><span class="d" id="kCvD"></span></div>
+<div class="card kpi"><span class="l">Ofertas</span><span class="num" id="kOf">—</span><span class="d" id="kOfD"></span></div>
+<div class="card kpi"><span class="l">Ofertas abaixo das vagas</span><span class="num" id="kLow">—</span><span class="d" id="kLowD"></span></div>
+</div>
+
+<section class="card" id="por-edital" style="grid-area:ed">
+<header class="ch"><div><h2>Inscritos e vagas por edital</h2></div><div class="legend"><span><i style="background:var(--s1)"></i>Inscritos</span><span><i style="background:var(--s2)"></i>Vagas</span></div></header>
+<div class="body"><div class="hb fill" id="cEd" style="--lw:14em"></div></div>
+</section>
+
+<section class="card" id="concorrencia" style="grid-area:cv">
+<header class="ch"><div><h2>Concorrência por edital</h2><p class="hint">candidatos por vaga</p></div><div class="legend"><span><i style="background:var(--gr)"></i>menos de 1</span></div></header>
+<div class="body"><div class="hb fill" id="cCv" style="--lw:11.5em"></div></div>
+</section>
+
+<section class="card" id="nivel" style="grid-area:ni">
+<header class="ch"><div><h2>Inscritos e vagas por nível</h2></div><div class="legend"><span><i style="background:var(--s1)"></i>Inscritos</span><span><i style="background:var(--s2)"></i>Vagas</span></div></header>
+<div class="body"><div class="hb fill" id="cNivel" style="--lw:13em"></div></div>
+</section>
+
+<section class="card" id="turnos" style="grid-area:tu">
+<header class="ch"><div><h2>Inscritos por turno</h2><p class="hint">parte de cada turno no total</p></div></header>
+<div class="body"><div class="dn" id="dTurno"></div></div>
+</section>
+
+<section class="card" id="situacao" style="grid-area:si">
+<header class="ch"><div><h2>Situação das ofertas</h2><p class="hint">inscritos frente às vagas de cada oferta</p></div></header>
+<div class="body"><div class="dn" id="dSit"></div></div>
+</section>
+
+<section class="card sc" id="unidades" style="grid-area:un">
+<header class="ch"><div><h2>Inscritos e vagas por unidade</h2><p class="hint" id="unMeta"></p></div><div class="tools" id="unSort"></div></header>
+<div class="body"><div class="hb" id="cUni" style="--lw:13em"></div></div>
+</section>
+
+<section class="card sc" id="cursos" style="grid-area:cu">
+<header class="ch"><div><h2>Inscritos e vagas por curso</h2><p class="hint" id="cuMeta"></p></div><div class="tools" id="cuSort"></div></header>
+<div class="body"><div class="hb" id="cCur" style="--lw:13em"></div></div>
+</section>
+
+<section class="card sc" id="oferta" style="grid-area:of">
+<header class="ch"><div><h2>Concorrência por oferta</h2><p class="hint" id="ofMeta"></p></div><div class="tools" id="ofSort"></div></header>
+<div class="body"><div class="hb" id="cOf" style="--lw:16em"></div></div>
+</section>
+
+<section class="card" id="evolucao" style="grid-area:ev">
+<header class="ch"><div><h2>Evolução das inscrições</h2><p class="hint" id="hHint"></p></div></header>
+<div class="body"><div id="histBox"><svg id="hist" role="img" aria-label="Evolução diária do total de inscritos"></svg></div></div>
+</section>
+
+<style>
+.thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px;margin-bottom:12px}
+.thead .dd{width:230px}
+.thead h2{font-size:19px;margin:0;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.cvc{width:13.5em;min-width:12em}
+.mb{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:center}
+.mb b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.mt{position:relative;height:14px;background:var(--track);border-radius:4px}
+.mt i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--s1)}
+.mt i.g{background:var(--gr)}
+.mt i.over{border-radius:4px 0 0 4px;background:linear-gradient(90deg,var(--s1) 85%,transparent)}
+.mt u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink);opacity:.55;text-decoration:none}
+tr.lowr .mb b{color:var(--warn)}
+.count{font-size:14px;color:var(--mut);margin:2px 0 0}
+.tl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:13px}
+.tl .k{display:inline-flex;align-items:center;gap:6px}
+.tl i{display:inline-block;width:14px;height:10px;border-radius:3px}
+.tl .kb{background:var(--s1)}.tl .kg{background:var(--gr)}.tl .kt{width:2px;height:14px;background:var(--ink);opacity:.55;border-radius:0}
+.more{margin-top:14px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+@media(max-width:600px){.stack td.n{text-align:start}td.cvc{width:auto}.mb{grid-template-columns:3.2em minmax(0,9em)}.thead .dd{width:100%}}
+</style>
+<section class="card" id="ofertas" style="grid-area:tb">
+<div class="thead"><div><h2>Todas as ofertas</h2><p class="count" id="count"></p><p class="count tl"><span class="k"><i class="kb"></i>candidatos por vaga</span><span class="k"><i class="kg"></i>menos de 1 por vaga</span><span class="k"><i class="kt"></i>1 candidato por vaga</span><span id="cvRef"></span></p></div><div id="sortBox"></div></div>
+<div class="scroll"><table class="stack" id="tab">
+<thead><tr><th>Edital</th><th>Nível</th><th>Unidade</th><th>Curso</th><th>Turno</th><th class="n">Vagas</th><th class="n">Inscritos</th><th class="cvc">Cand./vaga</th></tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+<button class="more" id="more" hidden>Mostrar mais</button>
+</section>
+
+</div>
+<p style="color:var(--mut);font-size:13.5px;padding:22px 0 40px;margin:0">Fonte: páginas de candidatos × vagas de cada edital no Sistema de Concursos (COSEAC/UFF). Nível de ensino e tipo de unidade são classificados pelo edital e pelos nomes do curso e da unidade.</p>
+</main>
+<div class="tt" id="tt"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const f1=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pct=n=>(n*100).toLocaleString('pt-BR',{maximumFractionDigits:n<.1?1:0})+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0);
+const plural=(n,a,b)=>fmt(n)+' '+(n===1?a:b);
+const CHEV='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- classificação ---------- */
+const NIVEIS=['Educação Infantil','Ensino Fundamental','Ensino Médio regular','Normal (formação de professores)','Técnico integrado ao médio','Técnico concomitante','Técnico subsequente','Especialização técnica','Ensino superior','Qualificação (bolsa)'];
+function nivel(n,c){
+  if(n===1||n===3){if(/infantil/i.test(c))return NIVEIS[0];if(/m[eé]dio regular/i.test(c))return NIVEIS[2];if(/normal/i.test(c))return NIVEIS[3];return NIVEIS[1]}
+  return {2:NIVEIS[1],4:NIVEIS[4],5:NIVEIS[5],6:NIVEIS[6],8:NIVEIS[6],7:NIVEIS[7],9:NIVEIS[8],10:NIVEIS[9]}[n]||'Outros';
+}
+function tipo(u){
+  for(const [re,t] of [[/^ETE\b/,'ETE'],[/^ETP\b/,'ETP'],[/^CVT\b/,'CVT'],[/^CETEP\b/,'CETEP'],[/^CEPTI\b/,'CEPTI'],[/^FAETERJ\b/,'FAETERJ'],[/ISERJ|ISEPAM|Cap-Iserj/i,'ISE / CAp'],[/^EEEF\b/,'EEEF'],[/Artes Musicais/i,'Escola de Artes'],[/Cordon Bleu/i,'Parceria']])if(re.test(u))return t;
+  return 'Outras';
+}
+const TURNOS=['Manhã','Tarde','Noite','Diurno','Integral'];
+const TCOL={'Manhã':'var(--t1)','Tarde':'var(--t2)','Noite':'var(--t3)','Diurno':'var(--t4)','Integral':'var(--t5)'};
+const turnoN=t=>{const m=String(t).match(/^(Manhã|Tarde|Noite|Diurno|Integral)/i);return m?m[1][0].toUpperCase()+m[1].slice(1).toLowerCase():'Outro'};
+const SIT=['Mais inscritos que vagas','Menos inscritos que vagas','Sem inscritos'];
+const SCOL={[SIT[0]]:'var(--s1)',[SIT[1]]:'var(--gr)',[SIT[2]]:'var(--gr2)'};
+const sitOf=r=>r.i===0?SIT[2]:r.i<r.v?SIT[1]:SIT[0];
+
+/* ---------- estado ---------- */
+let D,ALL=[],F={},Q='',sortK='i-',limit=50,hist=[],srt={un:'i-',cu:'i-',of:'cv-'};
+const DIMS=[
+  {k:'ed',label:'Edital',get:r=>r.edLabel,order:r=>r.ed},
+  {k:'nivel',label:'Nível de ensino',get:r=>r.nivel,order:r=>NIVEIS.indexOf(r.nivel)},
+  {k:'tipo',label:'Tipo de unidade',get:r=>r.tipo},
+  {k:'u',label:'Unidade',get:r=>r.u},
+  {k:'c',label:'Curso',get:r=>r.c},
+  {k:'t',label:'Turno',get:r=>r.tn,order:r=>TURNOS.indexOf(r.tn)},
+  {k:'sit',label:'Situação',get:r=>r.sit,order:r=>SIT.indexOf(r.sit)},
+];
+for(const d of DIMS)F[d.k]=new Set();
+function pass(r,skip){
+  for(const d of DIMS){if(d.k===skip||!F[d.k].size)continue;if(!F[d.k].has(d.get(r)))return false}
+  return !Q||r.search.includes(Q);
+}
+const filtered=skip=>ALL.filter(r=>pass(r,skip));
+
+/* ---------- dropdown personalizado ---------- */
+const DD=[];let openDD=null;
+function makeDD(host,cfg){
+  const el=document.createElement('div');el.className='dd'+(cfg.single?' single':'')+(cfg.small?' sm':'');
+  const id='dd'+DD.length;
+  el.innerHTML=`<button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}p" aria-label="${esc(cfg.label)}"><span><span class="l">${esc(cfg.label)}</span><span class="v"></span></span>${CHEV}</button>
+  <div class="ddp" id="${id}p" hidden><div class="ddh">${esc(cfg.label)}</div>${cfg.single?'':`<input class="dds" type="search" placeholder="Buscar ${esc(cfg.label.toLowerCase())}" aria-label="Buscar ${esc(cfg.label.toLowerCase())}">`}
+  <div class="ddo" role="listbox" aria-label="${esc(cfg.label)}" ${cfg.single?'':'aria-multiselectable="true"'}></div>
+  ${cfg.single?'':'<div class="ddf"><button type="button" class="cl">Limpar</button><button type="button" class="ok">Pronto</button></div>'}</div>`;
+  host.appendChild(el);
+  const o={el,cfg,btn:el.querySelector('.ddb'),pan:el.querySelector('.ddp'),list:el.querySelector('.ddo'),inp:el.querySelector('.dds'),items:[]};
+  DD.push(o);
+  o.btn.addEventListener('click',()=>o.pan.hidden?openD(o):closeD(o));
+  o.btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();openD(o)}});
+  o.inp?.addEventListener('input',()=>paint(o));
+  o.inp?.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();o.list.querySelector('.opt')?.focus()}else if(e.key==='Escape')closeD(o,true)});
+  el.querySelector('.cl')?.addEventListener('click',()=>{cfg.clear();paint(o);update()});
+  el.querySelector('.ok')?.addEventListener('click',()=>closeD(o,true));
+  o.list.addEventListener('click',e=>{const p=e.target.closest('.opt');if(p)pick(o,p)});
+  o.list.addEventListener('keydown',e=>{
+    const p=e.target.closest('.opt');if(!p)return;
+    if(e.key==='ArrowDown'){e.preventDefault();(p.nextElementSibling||p).focus()}
+    else if(e.key==='ArrowUp'){e.preventDefault();const q=p.previousElementSibling;q?q.focus():(o.inp||p).focus()}
+    else if(e.key==='Home'){e.preventDefault();o.list.firstElementChild?.focus()}
+    else if(e.key==='End'){e.preventDefault();o.list.lastElementChild?.focus()}
+    else if(e.key===' '||e.key==='Enter'){e.preventDefault();pick(o,p)}
+    else if(e.key==='Escape'){closeD(o,true)}
+  });
+  el.addEventListener('focusout',e=>{if(e.relatedTarget&&!el.contains(e.relatedTarget))closeD(o)});
+  label(o);return o;
+}
+function openD(o){
+  if(openDD&&openDD!==o)closeD(openDD);
+  paint(o);o.pan.hidden=false;o.btn.setAttribute('aria-expanded','true');openDD=o;
+  o.pan.classList.remove('right');const r=o.pan.getBoundingClientRect();if(r.right>innerWidth-8)o.pan.classList.add('right');
+  (o.inp||o.list.querySelector('[aria-selected=true]')||o.list.firstElementChild)?.focus();
+}
+function closeD(o,focus){if(o.pan.hidden)return;o.pan.hidden=true;o.btn.setAttribute('aria-expanded','false');if(o.inp)o.inp.value='';if(openDD===o)openDD=null;if(focus)o.btn.focus()}
+function paint(o){
+  const q=o.inp?norm(o.inp.value.trim()):'';
+  o.items=o.cfg.options().filter(x=>!q||norm(x.label).includes(q));
+  o.list.innerHTML=o.items.length?o.items.map((x,i)=>`<div class="opt${x.count===0?' zero':''}" role="option" tabindex="-1" data-i="${i}" aria-selected="${o.cfg.isOn(x.value)}"><span class="ck"></span><span>${esc(x.label)}</span>${x.count!=null?`<span class="c">${fmt(x.count)}</span>`:''}</div>`).join(''):'<div class="none">Nada encontrado</div>';
+}
+function pick(o,p){
+  const x=o.items[+p.dataset.i];o.cfg.toggle(x.value);
+  if(o.cfg.single)closeD(o,true);else{const i=p.dataset.i;paint(o);o.list.querySelector(`[data-i="${i}"]`)?.focus()}
+  (o.cfg.after||update)();
+}
+function label(o){const v=o.cfg.text();o.el.querySelector('.v').textContent=v.text;o.el.classList.toggle('act',!!v.active)}
+document.addEventListener('pointerdown',e=>{if(openDD&&!openDD.el.contains(e.target))closeD(openDD)});
+const SORTS=[['i-','Mais inscritos'],['cv-','Maior concorrência'],['cv+','Menor concorrência'],['v-','Mais vagas'],['k+','Ordem alfabética']];
+function sortDD(host,key,opts,after){
+  return makeDD(host,{label:'Ordenar',single:true,small:true,options:()=>opts.map(([v,l])=>({value:v,label:l})),isOn:v=>srt[key]===v,toggle:v=>{srt[key]=v},clear:()=>{},
+    text:()=>({text:opts.find(x=>x[0]===srt[key])[1]}),after});
+}
+
+/* ---------- tooltip ---------- */
+const tt=$('tt');
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');if(!t||e.pointerType==='touch'){tt.style.display='none';return}
+  tt.innerHTML=t.dataset.tip;tt.style.display='block';const w=tt.offsetWidth,h=tt.offsetHeight;
+  tt.style.left=Math.min(innerWidth-w-8,Math.max(8,e.clientX+14))+'px';tt.style.top=(e.clientY-h-12<8?e.clientY+18:e.clientY-h-12)+'px'});
+document.addEventListener('scroll',()=>tt.style.display='none',{passive:true,capture:true});
+
+/* ---------- barras ---------- */
+const W=(v,max)=>`calc((100% - 7.5em) * ${max?Math.min(1,Math.max(v/max,0.004)).toFixed(4):0})`;
+const tipOf=(t,a)=>'<b>'+esc(t)+'</b>'+a.map(esc).join('<br>');
+function row(name,sub,series,max,tip,fk,fv){
+  const on=fk&&F[fk].has(fv);
+  const a=fk?`type="button" data-fk="${fk}" data-fv="${esc(fv)}" aria-pressed="${on}"`:'';const tag=fk?'button':'div';
+  return `<${tag} class="hr${on?' on':''}" ${a} data-tip="${esc(tip)}"><span class="nm"><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><span class="tr">${
+    series.map(s=>`<span class="bl"><span class="b ${s.cls}" style="width:${W(s.v,max)}"></span><span class="bv">${s.label}</span></span>`).join('')}</span></${tag}>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(!b)return;const k=b.dataset.fk,v=b.dataset.fv;
+  if(F[k].has(v))F[k].delete(v);else{F[k].clear();F[k].add(v)}update()});
+function group(rows,key){const m=new Map();for(const r of rows){const k=typeof key==='function'?key(r):r[key];let o=m.get(k);if(!o)m.set(k,o={k,i:0,v:0,n:0});o.i+=r.i;o.v+=r.v;o.n++}return[...m.values()].map(o=>({...o,cv:o.v?o.i/o.v:0}))}
+function sortBy(list,key,nameKey='k'){const k=key.slice(0,-1),dir=key.endsWith('-')?-1:1;
+  return list.sort((a,b)=>k==='k'?a[nameKey].localeCompare(b[nameKey],'pt-BR'):(a[k]-b[k])*dir||b.i-a.i)}
+const capOf=vals=>{const s=[...vals].sort((a,b)=>a-b);return Math.max(2,s.length?s[Math.floor((s.length-1)*.95)]:2)};
+const none='<div class="nodata">Nenhuma oferta com esses filtros.</div>';
+
+/* ---------- rosca ---------- */
+function donut(el,parts,center,centerSub,fk){
+  const T=parts.reduce((a,p)=>a+p.v,0),R=96,r=62,cx=100,cy=100;let a0=-Math.PI/2,paths='';
+  const any=parts.some(p=>F[fk].has(p.k));
+  if(T>0)for(const p of parts){if(!p.v)continue;const a1=a0+2*Math.PI*p.v/T,large=a1-a0>Math.PI?1:0;
+    const full=p.v===T,pt=(rad,a)=>(cx+rad*Math.cos(a)).toFixed(2)+','+(cy+rad*Math.sin(a)).toFixed(2);
+    const d=full?`M${cx-R},${cy}a${R},${R} 0 1,0 ${2*R},0a${R},${R} 0 1,0 ${-2*R},0M${cx-r},${cy}a${r},${r} 0 1,1 ${2*r},0a${r},${r} 0 1,1 ${-2*r},0Z`
+      :`M${pt(R,a0)}A${R},${R} 0 ${large} 1 ${pt(R,a1)}L${pt(r,a1)}A${r},${r} 0 ${large} 0 ${pt(r,a0)}Z`;
+    paths+=`<path d="${d}" fill="${p.col}" stroke="var(--card)" stroke-width="2" fill-rule="evenodd" class="${F[fk].has(p.k)?'on':''}" data-fk="${fk}" data-fv="${esc(p.k)}" data-tip="${esc(tipOf(p.k,p.tip))}"/>`;a0=a1}
+  else paths=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="var(--track)" stroke-width="${R-r}"/>`;
+  el.innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="${esc(center+' '+centerSub)}" class="${any?'has-on':''}">${paths}<text x="100" y="100" text-anchor="middle" class="c1">${esc(center)}</text><text x="100" y="122" text-anchor="middle" class="c2">${esc(centerSub)}</text></svg>
+  <div class="lg">${parts.map(p=>`<button type="button" class="${F[fk].has(p.k)?'on':''}" data-fk="${fk}" data-fv="${esc(p.k)}" aria-pressed="${F[fk].has(p.k)}"><i style="background:${p.col}"></i><span>${esc(p.k)}</span><b>${fmt(p.v)}</b><small>${T?pct(p.v/T):'–'}</small></button>`).join('')}</div>`;
+}
+
+/* ---------- carga ---------- */
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(init).catch(()=>{$('upd').textContent='Não foi possível carregar os dados.'});
+
+function init(d){
+  D=d;hist=d.history||[];
+  $('upd').textContent='Atualizado em '+new Date(d.updated).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'});
+  for(const e of d.editais)for(const r of e.rows){
+    const o={ed:e.n,code:e.code,short:e.short,edLabel:e.code.slice(-2)+' · '+e.short,v:r[0],i:r[1],u:r[2],c:r[3],t:r[4],tn:turnoN(r[4])};
+    o.cv=o.v?o.i/o.v:0;o.nivel=nivel(e.n,o.c);o.tipo=tipo(o.u);o.sit=sitOf(o);o.search=norm(o.u+' '+o.c+' '+o.short);ALL.push(o)}
+  const I=sum(ALL,'i'),V=sum(ALL,'v');
+  $('headline').textContent=fmt(I)+' inscritos para '+fmt(V)+' vagas';
+  const top=group(ALL,'edLabel').sort((a,b)=>b.i-a.i)[0],te=ALL.find(r=>r.edLabel===top.k);
+  $('sub').textContent=f1(I/V)+' candidatos por vaga nos 10 editais de ingresso 2027.1. O edital '+te.code.slice(-2)+' ('+te.short.toLowerCase()+') reúne '+pct(top.i/I)+' das inscrições.';
+
+  const host=$('filters');
+  for(const dim of DIMS){
+    makeDD(host,{label:dim.label,
+      options:()=>{const cnt=new Map();for(const r of filtered(dim.k)){const v=dim.get(r);cnt.set(v,(cnt.get(v)||0)+r.i)}
+        const vals=[...new Set(ALL.map(dim.get))];
+        if(dim.order){const ord=new Map(ALL.map(r=>[dim.get(r),dim.order(r)]));vals.sort((a,b)=>ord.get(a)-ord.get(b))}else vals.sort((a,b)=>a.localeCompare(b,'pt-BR'));
+        return vals.map(v=>({value:v,label:v,count:cnt.get(v)||0}))},
+      isOn:v=>F[dim.k].has(v),toggle:v=>F[dim.k].has(v)?F[dim.k].delete(v):F[dim.k].add(v),clear:()=>F[dim.k].clear(),
+      text:()=>{const s=[...F[dim.k]];return{text:s.length?s.length===1?s[0]:s.length+' selecionados':'Todos',active:s.length}}});
+  }
+  const s=document.createElement('div');s.className='srch';s.innerHTML='<label for="fQ">Buscar</label><input id="fQ" type="search" placeholder="Unidade ou curso">';host.appendChild(s);
+  let tq;$('fQ').addEventListener('input',e=>{clearTimeout(tq);tq=setTimeout(()=>{Q=norm(e.target.value.trim());update()},150)});
+  $('ftog').onclick=()=>{const c=$('fbar').classList.toggle('closed');$('ftog').setAttribute('aria-expanded',String(!c))};
+
+  sortDD($('unSort'),'un',SORTS,drawUnCu);sortDD($('cuSort'),'cu',SORTS,drawUnCu);
+  sortDD($('ofSort'),'of',[['cv-','Maior concorrência'],['cv+','Menor procura'],['i-','Mais inscritos'],['v-','Mais vagas']],drawOf);
+  const TS=[['i-','Mais inscritos'],['i+','Menos inscritos'],['cv-','Maior concorrência'],['cv+','Menor concorrência'],['v-','Mais vagas'],['u+','Unidade (A–Z)'],['c+','Curso (A–Z)']];
+  makeDD($('sortBox'),{label:'Ordenar por',single:true,options:()=>TS.map(([v,l])=>({value:v,label:l})),isOn:v=>sortK===v,toggle:v=>{sortK=v},clear:()=>{},text:()=>({text:TS.find(x=>x[0]===sortK)[1]}),after:()=>{limit=50;renderTable();DD.forEach(label)}});
+  $('more').onclick=()=>{limit+=100;renderTable()};
+  update(true);
+  new ResizeObserver(()=>drawHist()).observe($('histBox'));
+}
+
+let R=[];
+function update(first){
+  if(!first)limit=50;
+  for(const o of DD){label(o);if(!o.pan.hidden&&!o.cfg.single){const i=document.activeElement?.dataset?.i;paint(o);if(i!=null)o.list.querySelector(`[data-i="${i}"]`)?.focus()}}
+  R=filtered();const I=sum(R,'i'),V=sum(R,'v'),act=DIMS.some(d=>F[d.k].size)||Q;
+  const ch=[];for(const d of DIMS)for(const v of F[d.k])ch.push(`<button type="button" class="chip" data-ck="${d.k}" data-cv="${esc(v)}" aria-label="Remover filtro ${esc(d.label)}: ${esc(v)}">${esc(d.label)}: <b>${esc(v)}</b><span aria-hidden="true">×</span></button>`);
+  if(Q)ch.push(`<button type="button" class="chip" data-ck="q">Busca: <b>${esc($('fQ').value)}</b><span aria-hidden="true">×</span></button>`);
+  $('ftogL').textContent=ch.length?'Filtros ('+ch.length+' ativos)':'Filtros';
+  $('chips').innerHTML=ch.length?ch.join('')+'<button type="button" class="clear" id="clr">Limpar tudo</button>':'';
+  /* KPIs */
+  const low=R.filter(r=>r.i<r.v);
+  $('kIns').textContent=fmt(I);$('kVag').textContent=fmt(V);$('kCv').textContent=f1(V?I/V:0);$('kOf').textContent=fmt(R.length);$('kLow').textContent=fmt(low.length);
+  $('kVagD').textContent=act?pct(V/sum(ALL,'v'))+' do total':'em todos os editais';
+  $('kCvD').textContent=act?'geral: '+f1(sum(ALL,'i')/sum(ALL,'v')):'todos os editais juntos';
+  $('kOfD').textContent=plural(new Set(R.map(r=>r.u)).size,'unidade','unidades')+' · '+plural(new Set(R.map(r=>r.c)).size,'curso','cursos');
+  $('kLowD').textContent=R.length?'menos inscritos que vagas · '+pct(low.length/R.length):'';
+  const hs=histSeries();
+  if(hs.length>1){const a=hs[hs.length-2],b=hs[hs.length-1],di=b.y-a.y;$('kInsD').textContent=(di>=0?'+':'')+fmt(di)+' desde '+new Date(a.d+'T12:00').toLocaleDateString('pt-BR');$('kInsD').classList.toggle('up',di>0)}
+  else{$('kInsD').textContent=act?pct(I/sum(ALL,'i'))+' do total':'primeira leitura';$('kInsD').classList.remove('up')}
+
+  /* edital */
+  const ge=group(R,'edLabel').sort((a,b)=>b.i-a.i),me=Math.max(1,...ge.map(g=>Math.max(g.i,g.v)));
+  const ei=k=>ALL.find(r=>r.edLabel===k);
+  $('cEd').innerHTML=ge.length?ge.map(g=>{const e=ei(g.k);return row(e.short,'Edital '+e.code+' · '+plural(g.n,'oferta','ofertas'),[{v:g.i,cls:'s1',label:fmt(g.i)},{v:g.v,cls:'s2',label:fmt(g.v)}],me,
+    tipOf(e.code+' · '+e.short,[fmt(g.i)+' inscritos',fmt(g.v)+' vagas',f1(g.cv)+' candidatos por vaga']),'ed',g.k)}).join(''):none;
+  const gc=[...ge].sort((a,b)=>b.cv-a.cv),mc=Math.max(1,...gc.map(g=>g.cv));
+  $('cCv').innerHTML=gc.length?gc.map(g=>row(ei(g.k).short,null,[{v:g.cv,cls:g.cv<1?'g':'s1',label:f1(g.cv)}],mc,tipOf(g.k,[f1(g.cv)+' candidatos por vaga',fmt(g.i)+' inscritos / '+fmt(g.v)+' vagas']),'ed',g.k)).join(''):none;
+  /* nível */
+  const gn=group(R,'nivel').sort((a,b)=>NIVEIS.indexOf(a.k)-NIVEIS.indexOf(b.k)),mn=Math.max(1,...gn.map(g=>Math.max(g.i,g.v)));
+  $('cNivel').innerHTML=gn.length?gn.map(g=>row(g.k,f1(g.cv)+' cand./vaga',[{v:g.i,cls:'s1',label:fmt(g.i)},{v:g.v,cls:'s2',label:fmt(g.v)}],mn,tipOf(g.k,[fmt(g.i)+' inscritos',fmt(g.v)+' vagas',plural(g.n,'oferta','ofertas')]),'nivel',g.k)).join(''):none;
+  /* roscas */
+  const gt=group(R,'tn').sort((a,b)=>TURNOS.indexOf(a.k)-TURNOS.indexOf(b.k));
+  donut($('dTurno'),gt.map(g=>({k:g.k,v:g.i,col:TCOL[g.k]||'var(--gr)',tip:[fmt(g.i)+' inscritos ('+(I?pct(g.i/I):'0%')+')',fmt(g.v)+' vagas',f1(g.cv)+' candidatos por vaga']})),fmt(I),'inscritos','t');
+  const gs=SIT.map(k=>{const x=R.filter(r=>r.sit===k);return{k,v:x.length,col:SCOL[k],tip:[plural(x.length,'oferta','ofertas'),fmt(sum(x,'i'))+' inscritos',fmt(sum(x,'v'))+' vagas']}});
+  donut($('dSit'),gs,fmt(R.length),R.length===1?'oferta':'ofertas','sit');
+  drawUnCu();drawOf();drawHist();renderTable();
+}
+function drawUnCu(){
+  for(const [el,key,fk,meta,a,b] of [['cUni','u','u','unMeta','unidade','unidades'],['cCur','c','c','cuMeta','curso','cursos']]){
+    const g=sortBy(group(R,key),srt[fk==='u'?'un':'cu']),m=Math.max(1,...g.map(x=>Math.max(x.i,x.v)));
+    $(meta).textContent=plural(g.length,a,b)+' · role para ver todos';
+    $(el).innerHTML=g.length?g.map(x=>row(x.k,f1(x.cv)+' cand./vaga · '+plural(x.n,'oferta','ofertas'),[{v:x.i,cls:'s1',label:fmt(x.i)},{v:x.v,cls:'s2',label:fmt(x.v)}],m,tipOf(x.k,[fmt(x.i)+' inscritos',fmt(x.v)+' vagas',f1(x.cv)+' candidatos por vaga']),fk,x.k)).join(''):none;
+  }
+  DD.forEach(label);
+}
+function drawOf(){
+  const list=sortBy([...R],srt.of,'c'),cap=capOf(R.map(r=>r.cv));
+  $('ofMeta').textContent='candidatos por vaga · '+plural(list.length,'oferta','ofertas')+(list.some(r=>r.cv>cap)?' · barra cheia acima de '+f1(cap):'');
+  $('cOf').innerHTML=list.length?list.map(r=>row(r.c+' · '+r.tn,r.u+' · edital '+r.code.slice(-2),[{v:r.cv,cls:r.cv<1?'g':r.cv>cap?'over':'s1',label:f1(r.cv)+` <small>${fmt(r.i)} p/ ${fmt(r.v)} vagas</small>`}],cap,
+    tipOf(r.c+' · '+r.t,[r.u,'Edital '+r.code+' · '+r.nivel,fmt(r.i)+' inscritos para '+fmt(r.v)+' vagas',f1(r.cv)+' candidatos por vaga']))).join(''):none;
+  DD.forEach(label);
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-ck]');if(c){if(c.dataset.ck==='q'){$('fQ').value='';Q=''}else F[c.dataset.ck].delete(c.dataset.cv);update();return}
+  if(e.target.id==='clr'){for(const d of DIMS)F[d.k].clear();$('fQ').value='';Q='';update()}
+});
+
+function renderTable(){
+  const k=sortK.slice(0,-1),dir=sortK.endsWith('-')?-1:1;
+  const f=[...R].sort((a,b)=>typeof a[k]==='string'?a[k].localeCompare(b[k],'pt-BR')*dir:(a[k]-b[k])*dir||b.i-a.i),I=sum(f,'i'),V=sum(f,'v');
+  $('count').textContent=plural(f.length,'oferta','ofertas')+' · '+fmt(I)+' inscritos · '+fmt(V)+' vagas · '+f1(V?I/V:0)+' cand./vaga';
+  const cap=capOf(f.map(r=>r.cv)),one=Math.min(1,1/cap)*100;
+  $('cvRef').textContent=f.some(r=>r.cv>cap)?'barra cheia acima de '+f1(cap):'';
+  const cell=r=>{const p=Math.min(1,r.cv/cap)*100;
+    return `<td class="cvc" title="${esc(fmt(r.i)+' inscritos para '+fmt(r.v)+' vagas')}"><span class="mb"><b>${f1(r.cv)}</b><span class="mt"><i class="${r.cv<1?'g':r.cv>cap?'over':''}" style="width:${Math.max(p,r.cv>0?2:0)}%"></i><u style="left:${one}%"></u></span></span></td>`};
+  $('tb').innerHTML=f.slice(0,limit).map(r=>`<tr class="${r.i<r.v?'lowr':''}"><td>${esc(r.code.slice(-2))}</td><td>${esc(r.nivel)}</td><td>${esc(r.u)}</td><td>${esc(r.c)}</td><td>${esc(r.t)}</td><td class="n">${fmt(r.v)}</td><td class="n">${fmt(r.i)}</td>${cell(r)}</tr>`).join('')||'<tr><td colspan="8" class="nodata">Nenhuma oferta com esses filtros.</td></tr>';
+  $('more').hidden=f.length<=limit;$('more').textContent='Mostrar mais ('+fmt(f.length-limit)+' restantes)';
+}
+
+/* histórico: só dá para filtrar por edital (é o que fica gravado por dia) */
+function histSeries(){
+  const eds=F.ed.size?[...F.ed].map(l=>l.slice(0,2)):null;
+  return hist.map(x=>({d:x.date,y:Object.entries(x.t).reduce((a,[k,v])=>a+(!eds||eds.includes(k)?v[1]:0),0)}));
+}
+function drawHist(){
+  const svg=$('hist'),box=$('histBox');if(!D)return;
+  const other=DIMS.some(d=>d.k!=='ed'&&F[d.k].size)||Q;
+  $('hHint').textContent='total de inscritos a cada dia'+(F.ed.size?' nos editais escolhidos':'')+(other?' · só acompanha o filtro de edital':'');
+  const pts=histSeries();
+  if(pts.length<2){svg.style.display='none';let m=box.querySelector('.empty');if(!m){m=document.createElement('p');m.className='empty';box.appendChild(m)}
+    m.textContent=pts.length?'Primeira leitura em '+new Date(pts[0].d+'T12:00').toLocaleDateString('pt-BR')+': '+fmt(pts[0].y)+' inscritos. O gráfico aparece a partir da segunda leitura diária.':'Sem leituras ainda.';return}
+  svg.style.display='block';box.querySelector('.empty')?.remove();
+  const Wd=box.clientWidth,H=Math.max(240,box.clientHeight),P={l:62,r:28,t:30,b:30};
+  const lo=Math.min(...pts.map(p=>p.y)),hi=Math.max(...pts.map(p=>p.y)),pad=(hi-lo)*.15||hi*.05||1,y0=Math.max(0,lo-pad),y1=hi+pad;
+  const X=i=>P.l+(Wd-P.l-P.r)*i/(pts.length-1),Y=v=>P.t+(H-P.t-P.b)*(1-(v-y0)/(y1-y0));
+  let g='';for(let k=0;k<=4;k++){const v=y0+(y1-y0)*k/4;g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P.l-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+  const step=Math.max(1,Math.ceil(pts.length/Math.max(2,Math.floor((Wd-P.l)/64))));
+  pts.forEach((p,i)=>{if(i%step===0||i===pts.length-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${p.d.slice(8)}/${p.d.slice(5,7)}</text>`});
+  g+=`<path d="M${pts.map((p,i)=>X(i)+','+Y(p.y)).join('L')}L${X(pts.length-1)},${H-P.b}L${P.l},${H-P.b}Z" fill="var(--s1)" opacity=".1"/><polyline fill="none" stroke="var(--s1)" stroke-width="2.5" points="${pts.map((p,i)=>X(i)+','+Y(p.y)).join(' ')}"/>`;
+  const every=Math.max(1,Math.ceil(pts.length/Math.max(2,Math.floor((Wd-P.l)/90))));
+  g+=pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="5" fill="var(--s1)" stroke="var(--card)" stroke-width="2"/>`+((i%every===0||i===pts.length-1)?`<text class="lab" x="${X(i)}" y="${Y(p.y)-11}" text-anchor="${i===0?'start':i===pts.length-1?'end':'middle'}">${fmt(p.y)}</text>`:'')
+    +`<rect x="${X(i)-16}" y="${P.t}" width="32" height="${H-P.t-P.b}" fill="transparent" data-tip="${esc('<b>'+new Date(p.d+'T12:00').toLocaleDateString('pt-BR')+'</b>'+fmt(p.y)+' inscritos'+(i?'<br>'+(p.y-pts[i-1].y>=0?'+':'')+fmt(p.y-pts[i-1].y)+' no dia':''))}"/>`).join('');
+  svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);svg.innerHTML=g;
+}
+}
+</script>
+</body>
+</html>
