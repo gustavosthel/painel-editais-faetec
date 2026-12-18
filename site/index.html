@@ -70,7 +70,16 @@ body{background:radial-gradient(1200px 500px at 85% -120px,light-dark(#dfe8ff,#1
 .fbar .wrap{padding-block:12px;display:flex;flex-direction:column;gap:10px}
 .frow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}
 .frow .srch{grid-column:span 2}
-@media(min-width:1200px){.frow{grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.4fr)}.frow .srch{grid-column:auto}}
+@media(min-width:1200px){.frow{grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.5fr) auto}.frow .srch{grid-column:auto}}
+.fclr{height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:600;font-size:14.5px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,box-shadow .2s,transform .15s}
+.fclr svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fclr:disabled{opacity:.55;cursor:default}
+.fclr.on{background:var(--s1);border-color:var(--s1);color:#fff;box-shadow:0 8px 18px -8px light-dark(#257de0aa,#338ced99)}
+.fclr.on:hover{filter:brightness(1.08)}.fclr.on:active{transform:scale(.97)}
+.fclr .n{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ffffff33;font-size:12px;display:none;place-items:center}
+.fclr.on .n{display:grid}
+@media(max-width:1199px){.fclr{grid-column:span 2}}
+@media(max-width:600px){.fclr{grid-column:1/-1}}
 .ftog{display:none}
 @media(max-width:600px){.frow{grid-template-columns:1fr 1fr}.frow .srch{grid-column:1/-1}
 .ftog{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 12px;font-weight:600;cursor:pointer}
@@ -182,7 +191,6 @@ body{background:radial-gradient(1200px 500px at 85% -120px,light-dark(#dfe8ff,#1
 <nav class="fbar closed" id="fbar" aria-label="Filtros"><div class="wrap">
 <button type="button" class="ftog" id="ftog" aria-expanded="false" aria-controls="filters"><span id="ftogL">Filtros</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="frow" id="filters"></div>
-<div class="chips" id="chips"></div>
 </div></nav>
 
 <style>
@@ -381,7 +389,7 @@ tr.lowr .mb b{color:var(--warn)}
 </section>
 
 </div>
-<p style="color:var(--mut);font-size:13.5px;padding:22px 0 40px;margin:0">Fonte: páginas de candidatos × vagas de cada edital no Sistema de Concursos (COSEAC/UFF). Nível de ensino e tipo de unidade são classificados pelo edital e pelos nomes do curso e da unidade.</p>
+<p style="color:var(--mut);font-size:13.5px;padding:22px 0 40px;margin:0">Fonte: páginas de candidatos × vagas de cada edital no Sistema de Concursos (COSEAC/UFF). O nível de ensino é classificado pelo edital e pelo nome do curso.</p>
 </main>
 <div class="tt" id="tt"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -420,7 +428,6 @@ let D,ALL=[],F={},Q='',sortK='i-',limit=50,hist=[],srt={un:'i-',cu:'i-',of:'cv-'
 const DIMS=[
   {k:'ed',label:'Edital',get:r=>r.edLabel,order:r=>r.ed},
   {k:'nivel',label:'Nível de ensino',get:r=>r.nivel,order:r=>NIVEIS.indexOf(r.nivel)},
-  {k:'tipo',label:'Tipo de unidade',get:r=>r.tipo},
   {k:'u',label:'Unidade',get:r=>r.u},
   {k:'c',label:'Curso',get:r=>r.c},
   {k:'t',label:'Turno',get:r=>r.tn,order:r=>TURNOS.indexOf(r.tn)},
@@ -614,6 +621,8 @@ function init(d){
       text:()=>{const s=[...F[dim.k]];return{text:s.length?s[0]:'Todos',active:s.length}}});
   }
   const s=document.createElement('div');s.className='srch';s.innerHTML='<span class="ddi">'+ic('search')+'</span><label for="fQ">Buscar</label><input id="fQ" type="search" placeholder="Unidade ou curso" autocomplete="off">';host.appendChild(s);
+  const cb=document.createElement('button');cb.type='button';cb.className='fclr';cb.id='clr';cb.disabled=true;
+  cb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 1v-7z"/><path d="m16 16 5 5M21 16l-5 5"/></svg>Limpar filtros<span class="n"></span>';host.appendChild(cb);
   let tq;$('fQ').addEventListener('input',e=>{clearTimeout(tq);tq=setTimeout(()=>{Q=norm(e.target.value.trim());update()},150)});
   $('ftog').onclick=()=>{const c=$('fbar').classList.toggle('closed');$('ftog').setAttribute('aria-expanded',String(!c))};
 
@@ -636,7 +645,7 @@ function update(first){
   const ch=[];for(const d of DIMS)for(const v of F[d.k])ch.push(`<button type="button" class="chip" data-ck="${d.k}" data-cv="${esc(v)}" aria-label="Remover filtro ${esc(d.label)}: ${esc(v)}">${esc(d.label)}: <b>${esc(v)}</b><span aria-hidden="true">×</span></button>`);
   if(Q)ch.push(`<button type="button" class="chip" data-ck="q">Busca: <b>${esc($('fQ').value)}</b><span aria-hidden="true">×</span></button>`);
   $('ftogL').textContent=ch.length?'Filtros ('+ch.length+' ativos)':'Filtros';
-  $('chips').innerHTML=ch.length?ch.join('')+'<button type="button" class="clear" id="clr">Limpar tudo</button>':'';
+  const cb=$('clr');cb.disabled=!ch.length;cb.classList.toggle('on',!!ch.length);cb.querySelector('.n').textContent=ch.length;
   /* KPIs */
   const low=R.filter(r=>r.i<r.v);
   countTo($('kIns'),I,fmt);countTo($('kVag'),V,fmt);countTo($('kCv'),V?I/V:0,f1);countTo($('kOf'),R.length,fmt);countTo($('kLow'),low.length,fmt);spark(hs);
@@ -682,7 +691,7 @@ function drawOf(){
 }
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-ck]');if(c){if(c.dataset.ck==='q'){$('fQ').value='';Q=''}else F[c.dataset.ck].delete(c.dataset.cv);update();return}
-  if(e.target.id==='clr'){for(const d of DIMS)F[d.k].clear();$('fQ').value='';Q='';update()}
+  if(e.target.closest('#clr')){for(const d of DIMS)F[d.k].clear();$('fQ').value='';Q='';update()}
 });
 
 function renderTable(){
