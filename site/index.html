@@ -24,14 +24,34 @@ h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0!important}.bv{opacity:1!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+
+/* ---- visual premium ---- */
+body{background:radial-gradient(1200px 500px at 85% -120px,light-dark(#dfe8ff,#14204a) 0%,transparent 70%),var(--bg);background-attachment:fixed;font-feature-settings:"tnum" 1,"cv11" 1}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes dot{0%{box-shadow:0 0 0 0 #4fe3a080}80%,100%{box-shadow:0 0 0 9px #4fe3a000}}
+@keyframes slice{from{opacity:0;transform:scale(.7) rotate(-40deg)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,18px)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body>
+<body class="loading">
 
 <style>
-.hero{background:var(--top);color:#fff;padding:16px 0 24px}
+.hero{position:relative;overflow:hidden;color:#fff;padding:16px 0 26px;background:linear-gradient(120deg,#061649 0%,#0a2a8f 48%,#1846d6 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 70%,transparent);pointer-events:none}
+.hero::after{content:"";position:absolute;width:620px;height:620px;right:-140px;top:-360px;border-radius:50%;background:radial-gradient(circle,#5fa8ff66 0%,#5fa8ff00 65%);animation:drift 14s ease-in-out infinite;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.logo{width:18px;height:18px;fill:#9cc2ff;vertical-align:-3px;margin-right:8px}
+.live{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff24;border-radius:999px;padding:3px 12px 3px 10px;backdrop-filter:blur(6px)}
+.live i{width:8px;height:8px;border-radius:50%;background:#4fe3a0;animation:dot 2s ease-out infinite}
+#hI,#hV{background:linear-gradient(90deg,#fff,#cfe0ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
 .bar0{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;font-size:14px;color:#dbe4ff;margin-bottom:18px}
 .bar0 b{font:600 15px "Space Grotesk",sans-serif;color:#fff}
 .hl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px 48px;align-items:end}
@@ -40,12 +60,12 @@ button,input{font:inherit;color:inherit}
 @media(max-width:900px){.hl{grid-template-columns:1fr}}
 </style>
 <header class="hero"><div class="wrap">
-<div class="bar0"><b>FAETEC · Ingresso 2027.1</b><span id="upd">Carregando dados…</span></div>
+<div class="bar0"><b><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1.2"/><rect x="10" y="7" width="4" height="14" rx="1.2"/><rect x="17" y="3" width="4" height="18" rx="1.2"/></svg>FAETEC · Ingresso 2027.1</b><span class="live"><i aria-hidden="true"></i><span id="upd">Carregando dados…</span></span></div>
 <div class="hl"><h1 id="headline">Inscrições nos editais de ingresso 2027.1</h1><p id="sub">Inscritos e vagas dos 10 editais, por unidade, curso e turno.</p></div>
 </div></header>
 
 <style>
-.fbar{background:var(--card);border-bottom:1px solid var(--line);z-index:20}
+.fbar{background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid var(--line);z-index:20}
 @media(min-width:900px){.fbar{position:sticky;top:0;box-shadow:0 4px 14px light-dark(#0b1a400d,#0005)}}
 .fbar .wrap{padding-block:12px;display:flex;flex-direction:column;gap:10px}
 .frow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}
@@ -61,14 +81,14 @@ button,input{font:inherit;color:inherit}
 .srch label{position:absolute;left:12px;top:5px;font-size:11.5px;color:var(--mut);pointer-events:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px}
 .chips:empty{display:none}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--sel);border:0;border-radius:999px;padding:5px 6px 5px 11px;cursor:pointer;min-height:32px}
+.chip{animation:pop .2s ease-out;display:inline-flex;align-items:center;gap:6px;background:var(--sel);border:0;border-radius:999px;padding:5px 6px 5px 11px;cursor:pointer;min-height:32px}
 .chip b{font-weight:600}.chip span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:14px;line-height:1}
 .chip:hover span{background:var(--line)}
 .clear{border:0;background:none;color:var(--s1);font-weight:600;cursor:pointer;padding:6px 8px;min-height:32px}
 /* dropdown */
 .dd{position:relative}
-.ddb{width:100%;height:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 10px 4px 12px;cursor:pointer}
-.ddb:hover{border-color:var(--mut)}
+.ddb{transition:border-color .2s,background .2s,box-shadow .2s;width:100%;height:48px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 10px 4px 12px;cursor:pointer}
+.ddb:hover{border-color:var(--mut);box-shadow:0 2px 10px light-dark(#0b1a4012,#0004)}
 .dd.act .ddb{border-color:var(--s1);background:var(--sel)}
 .ddb .l{font-size:11.5px;color:var(--mut);display:block;line-height:1.3}
 .ddb .v{display:block;font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
@@ -79,6 +99,7 @@ button,input{font:inherit;color:inherit}
 .dd.sm .ddp{min-width:max(100%,220px)}
 .ddp.right{left:auto;right:0}
 .ddp[hidden]{display:none}
+.ddp:not([hidden]){animation:pop .18s cubic-bezier(.2,.9,.25,1)}
 .ddh{display:none}
 .dds{margin:8px;height:44px;padding:8px 10px;font-size:16px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
 .ddo{overflow:auto;padding:4px 6px 6px;flex:1}
@@ -129,7 +150,17 @@ grid-template-areas:
 .kp{grid-area:kpi;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:inherit}
 @media(max-width:1100px){.kp{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.kp{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px light-dark(#0b1a4012,#0000);display:flex;flex-direction:column;container-type:inline-size}
+.card{position:relative;background:var(--card);border-radius:16px;padding:20px 22px;border:1px solid light-dark(#e6eaf3,#1d2540);box-shadow:0 1px 2px light-dark(#0b1a400d,#0000),0 8px 24px -12px light-dark(#0b1a4026,#0008);display:flex;flex-direction:column;container-type:inline-size;transition:box-shadow .3s,border-color .3s;animation:rise .7s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--o,0) * 60ms)}
+.card:hover{border-color:light-dark(#d3dcf0,#2c3760);box-shadow:0 1px 2px light-dark(#0b1a400d,#0000),0 18px 40px -18px light-dark(#0b2f9f40,#000c)}
+.kp .card{animation-delay:calc(var(--k,0) * 70ms)}
+.kp .card:nth-child(2){--k:1}.kp .card:nth-child(3){--k:2}.kp .card:nth-child(4){--k:3}.kp .card:nth-child(5){--k:4}
+.kpi{overflow:hidden}
+.kpi::after{content:"";position:absolute;inset:0 0 auto auto;width:140px;height:140px;border-radius:50%;transform:translate(45%,-45%);background:radial-gradient(circle,light-dark(#257de014,#338ced1f),transparent 70%);pointer-events:none}
+.spark{position:absolute;right:16px;bottom:16px;width:96px;height:30px;overflow:visible}
+.spark polyline{fill:none;stroke:var(--s1);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spark .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s .4s cubic-bezier(.3,.7,.2,1) forwards}
+.spark circle{fill:var(--s1);stroke:var(--card);stroke-width:2;animation:fadein .3s 1.6s both}
+@media(max-width:640px){.spark{display:none}}
 .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px}
 .ch h2{font-size:19px;line-height:1.2;margin:0;font-weight:600}
 .ch .hint{color:var(--mut);font-size:13.5px;margin:3px 0 0}
@@ -149,30 +180,39 @@ grid-template-areas:
 /* barras */
 .hb{display:grid;gap:1px;align-content:start}
 .hb.fill{display:flex;flex-direction:column;justify-content:space-around;flex:1}
-.hr{display:grid;grid-template-columns:minmax(0,var(--lw,12em)) minmax(0,1fr);gap:4px 14px;align-items:center;padding:5px 8px;border-radius:8px;border:0;background:none;text-align:left;width:100%}
+.hr{transition:background .2s;display:grid;grid-template-columns:minmax(0,var(--lw,12em)) minmax(0,1fr);gap:4px 14px;align-items:center;padding:5px 8px;border-radius:8px;border:0;background:none;text-align:left;width:100%}
 button.hr{cursor:pointer}button.hr:hover{background:var(--track)}
 .hr.on{background:var(--sel)}
 .hr .nm{font-size:14px;line-height:1.25}.hr .nm b{display:block;font-weight:600;font-size:14px}.hr .nm small{color:var(--mut);font-size:12.5px}
 .tr{display:grid;gap:3px}
 .bl{display:flex;align-items:center;gap:8px;height:16px}
-.b{height:100%;border-radius:0 4px 4px 0;flex:none;min-width:3px}
-.b.s1{background:var(--s1)}.b.s2{background:var(--s2)}.b.g{background:var(--gr)}
+.b{height:100%;border-radius:0 5px 5px 0;flex:none;min-width:3px;width:0;transition:width .9s cubic-bezier(.2,.9,.25,1);transition-delay:calc(var(--d,0) * 30ms)}
+.go .b{width:var(--w)}
+.go > * .b{transition-delay:calc(var(--d,0) * 30ms)}
+.bv{opacity:0;transition:opacity .4s;transition-delay:calc(var(--d,0) * 30ms + .45s)}
+.go .bv{opacity:1}
+.b.s1{background:linear-gradient(90deg,light-dark(#1f6fd0,#2b7ee0),var(--s1))}.b.s2{background:linear-gradient(90deg,light-dark(#e8641f,#d85a18),var(--s2))}.b.g{background:var(--gr)}
 .b.over{background:linear-gradient(90deg,var(--s1) 80%,transparent)}
 .bv{font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bv small{font-weight:400;color:var(--mut)}
 .nodata{color:var(--mut);font-size:14px;padding:10px 8px}
 @container (max-width:430px){.hr{grid-template-columns:minmax(0,1fr)}}
-.tt{position:fixed;z-index:40;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:6px;max-width:300px;display:none}
+.tt{position:fixed;z-index:40;pointer-events:none;background:color-mix(in srgb,var(--ink) 94%,transparent);backdrop-filter:blur(6px);box-shadow:0 10px 28px #0004;color:var(--card);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:6px;max-width:300px;display:none}
 .tt b{display:block}
+.toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,24px);opacity:0;pointer-events:none;background:var(--ink);color:var(--card);padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:500;box-shadow:0 14px 34px #0005;transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.25,1)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.loading .hb,.loading .dn,.loading #histBox{min-height:220px;border-radius:12px;background:linear-gradient(90deg,var(--track) 0%,light-dark(#f7f9fc,#222a45) 40%,var(--track) 80%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.loading .num{color:transparent;background:var(--track);border-radius:8px;width:60%}
 /* rosca */
 .dn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 @container (min-width:520px){.dn{flex-direction:row;justify-content:space-evenly}}
 .dn svg{width:clamp(170px,42cqi,230px);height:auto;flex:none;overflow:visible}
-.dn svg path{cursor:pointer;transition:opacity .15s}
+.dn svg path{cursor:pointer;transition:opacity .2s,transform .25s;transform-origin:100px 100px;animation:slice .8s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--d,0) * 90ms)}
+.dn svg path:hover{transform:scale(1.035)}
 .dn svg.has-on path:not(.on){opacity:.35}
 .dn .c1{font:700 26px "Space Grotesk",sans-serif;fill:var(--ink)}.dn .c2{font:13px Inter,sans-serif;fill:var(--mut)}
 .lg{display:grid;gap:2px;width:100%;max-width:340px}
-.lg button{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;border:0;background:none;padding:7px 8px;border-radius:7px;cursor:pointer;text-align:left;font-size:14px}
+.lg button{transition:background .2s;display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;border:0;background:none;padding:7px 8px;border-radius:7px;cursor:pointer;text-align:left;font-size:14px}
 .lg button:hover{background:var(--track)}.lg button.on{background:var(--sel)}
 .lg i{width:12px;height:12px;border-radius:3px}
 .lg b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
@@ -182,13 +222,17 @@ button.hr{cursor:pointer}button.hr:hover{background:var(--track)}
 #hist{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hist text{fill:var(--mut);font:12px Inter,sans-serif}
 #hist text.lab{fill:var(--ink);font-weight:600;font-size:13px}
+#hist .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s cubic-bezier(.3,.7,.2,1) forwards}
+#hist .fadein{animation:fadein 1.2s .5s both}
+#hist circle.pop{animation:pop .4s both;animation-delay:calc(.3s + var(--d,0) * 120ms)}
+#hist polyline{filter:drop-shadow(0 4px 8px light-dark(#257de040,#338ced55))}
 .empty{color:var(--mut);font-size:15px;padding:18px;border:1px dashed var(--line);border-radius:8px;margin:0}
 </style>
 <main class="wrap">
 <div class="dash">
 
 <div class="kp">
-<div class="card kpi"><span class="l"><i style="background:var(--s1)"></i>Inscritos</span><span class="num" id="kIns">—</span><span class="d" id="kInsD"></span></div>
+<div class="card kpi"><span class="l"><i style="background:var(--s1)"></i>Inscritos</span><span class="num" id="kIns">—</span><span class="d" id="kInsD"></span><svg class="spark" id="spark" viewBox="0 0 120 36" aria-hidden="true"></svg></div>
 <div class="card kpi"><span class="l"><i style="background:var(--s2)"></i>Vagas</span><span class="num" id="kVag">—</span><span class="d" id="kVagD"></span></div>
 <div class="card kpi"><span class="l">Candidatos por vaga</span><span class="num" id="kCv">—</span><span class="d" id="kCvD"></span></div>
 <div class="card kpi"><span class="l">Ofertas</span><span class="num" id="kOf">—</span><span class="d" id="kOfD"></span></div>
@@ -252,8 +296,10 @@ td.cvc{width:13.5em;min-width:12em}
 .mb{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:center}
 .mb b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .mt{position:relative;height:14px;background:var(--track);border-radius:4px}
-.mt i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--s1)}
+.mt i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,light-dark(#1f6fd0,#2b7ee0),var(--s1));width:0;transition:width .9s cubic-bezier(.2,.9,.25,1);transition-delay:calc(var(--d,0) * 18ms)}
+.go .mt i{width:var(--w)}
 .mt i.g{background:var(--gr)}
+#tb tr{transition:background .2s}#tb tr:hover{background:var(--track)}
 .mt i.over{border-radius:4px 0 0 4px;background:linear-gradient(90deg,var(--s1) 85%,transparent)}
 .mt u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink);opacity:.55;text-decoration:none}
 tr.lowr .mb b{color:var(--warn)}
@@ -278,6 +324,7 @@ tr.lowr .mb b{color:var(--warn)}
 <p style="color:var(--mut);font-size:13.5px;padding:22px 0 40px;margin:0">Fonte: páginas de candidatos × vagas de cada edital no Sistema de Concursos (COSEAC/UFF). Nível de ensino e tipo de unidade são classificados pelo edital e pelos nomes do curso e da unidade.</p>
 </main>
 <div class="tt" id="tt"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -391,12 +438,18 @@ document.addEventListener('scroll',()=>tt.style.display='none',{passive:true,cap
 
 /* ---------- barras ---------- */
 const W=(v,max)=>`calc((100% - 7.5em) * ${max?Math.min(1,Math.max(v/max,0.004)).toFixed(4):0})`;
+/* animações */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function grow(el){if(!el)return;el.classList.remove('go');[...el.children].forEach((c,i)=>c.style.setProperty('--d',Math.min(i,16)));void el.offsetWidth;requestAnimationFrame(()=>el.classList.add('go'))}
+const ease=t=>1-Math.pow(1-t,3);
+function countTo(el,to,f,ms=1100){if(!el)return;const from=el._v??0;el._v=to;if(RM||from===to){el.textContent=f(to);return}
+  const t0=performance.now();cancelAnimationFrame(el._r);const step=now=>{const k=Math.min(1,(now-t0)/ms);el.textContent=f(from+(to-from)*ease(k));if(k<1)el._r=requestAnimationFrame(step)};el._r=requestAnimationFrame(step)}
 const tipOf=(t,a)=>'<b>'+esc(t)+'</b>'+a.map(esc).join('<br>');
 function row(name,sub,series,max,tip,fk,fv){
   const on=fk&&F[fk].has(fv);
   const a=fk?`type="button" data-fk="${fk}" data-fv="${esc(fv)}" aria-pressed="${on}"`:'';const tag=fk?'button':'div';
   return `<${tag} class="hr${on?' on':''}" ${a} data-tip="${esc(tip)}"><span class="nm"><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><span class="tr">${
-    series.map(s=>`<span class="bl"><span class="b ${s.cls}" style="width:${W(s.v,max)}"></span><span class="bv">${s.label}</span></span>`).join('')}</span></${tag}>`;
+    series.map(s=>`<span class="bl"><span class="b ${s.cls}" style="--w:${W(s.v,max)}"></span><span class="bv">${s.label}</span></span>`).join('')}</span></${tag}>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(!b)return;const k=b.dataset.fk,v=b.dataset.fv;
   if(F[k].has(v))F[k].delete(v);else{F[k].clear();F[k].add(v)}update()});
@@ -409,30 +462,46 @@ const none='<div class="nodata">Nenhuma oferta com esses filtros.</div>';
 /* ---------- rosca ---------- */
 function donut(el,parts,center,centerSub,fk){
   const T=parts.reduce((a,p)=>a+p.v,0),R=96,r=62,cx=100,cy=100;let a0=-Math.PI/2,paths='';
-  const any=parts.some(p=>F[fk].has(p.k));
+  const any=parts.some(p=>F[fk].has(p.k));let pi=0;
   if(T>0)for(const p of parts){if(!p.v)continue;const a1=a0+2*Math.PI*p.v/T,large=a1-a0>Math.PI?1:0;
     const full=p.v===T,pt=(rad,a)=>(cx+rad*Math.cos(a)).toFixed(2)+','+(cy+rad*Math.sin(a)).toFixed(2);
     const d=full?`M${cx-R},${cy}a${R},${R} 0 1,0 ${2*R},0a${R},${R} 0 1,0 ${-2*R},0M${cx-r},${cy}a${r},${r} 0 1,1 ${2*r},0a${r},${r} 0 1,1 ${-2*r},0Z`
       :`M${pt(R,a0)}A${R},${R} 0 ${large} 1 ${pt(R,a1)}L${pt(r,a1)}A${r},${r} 0 ${large} 0 ${pt(r,a0)}Z`;
-    paths+=`<path d="${d}" fill="${p.col}" stroke="var(--card)" stroke-width="2" fill-rule="evenodd" class="${F[fk].has(p.k)?'on':''}" data-fk="${fk}" data-fv="${esc(p.k)}" data-tip="${esc(tipOf(p.k,p.tip))}"/>`;a0=a1}
+    paths+=`<path style="--d:${pi++}" d="${d}" fill="${p.col}" stroke="var(--card)" stroke-width="2" fill-rule="evenodd" class="${F[fk].has(p.k)?'on':''}" data-fk="${fk}" data-fv="${esc(p.k)}" data-tip="${esc(tipOf(p.k,p.tip))}"/>`;a0=a1}
   else paths=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="var(--track)" stroke-width="${R-r}"/>`;
-  el.innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="${esc(center+' '+centerSub)}" class="${any?'has-on':''}">${paths}<text x="100" y="100" text-anchor="middle" class="c1">${esc(center)}</text><text x="100" y="122" text-anchor="middle" class="c2">${esc(centerSub)}</text></svg>
+  el.innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="${esc(center+' '+centerSub)}" class="${any?'has-on':''}">${paths}<text x="100" y="100" text-anchor="middle" class="c1">${esc(fmt(el._c??0))}</text><text x="100" y="122" text-anchor="middle" class="c2">${esc(centerSub)}</text></svg>
   <div class="lg">${parts.map(p=>`<button type="button" class="${F[fk].has(p.k)?'on':''}" data-fk="${fk}" data-fv="${esc(p.k)}" aria-pressed="${F[fk].has(p.k)}"><i style="background:${p.col}"></i><span>${esc(p.k)}</span><b>${fmt(p.v)}</b><small>${T?pct(p.v/T):'–'}</small></button>`).join('')}</div>`;
+  const c1=el.querySelector('.c1');c1._v=el._c??0;countTo(c1,center,fmt,900);el._c=center;
 }
 
 /* ---------- carga ---------- */
-fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(init).catch(()=>{$('upd').textContent='Não foi possível carregar os dados.'});
+const getData=()=>fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+getData().then(init).catch(()=>{$('upd').textContent='Não foi possível carregar os dados.';document.body.classList.remove('loading')});
 
-function init(d){
-  D=d;hist=d.history||[];
-  $('upd').textContent='Atualizado em '+new Date(d.updated).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'});
+function rel(){if(!D)return;const t=new Date(D.updated),m=Math.round((Date.now()-t)/60000);
+  const abs=t.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'});
+  $('upd').textContent='Atualizado '+(m<1?'agora':m<60?'há '+m+' min':m<1440?'há '+Math.floor(m/60)+' h':'em '+abs);$('upd').title=abs}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),4500)}
+/* procura dados novos a cada 3 minutos, sem recarregar a página */
+setInterval(()=>{if(document.hidden||!D)return;getData().then(d=>{if(d.updated!==D.updated){const old=sum(ALL,'i');ingest(d);update();histAnim=true;drawHist();
+  const di=sum(ALL,'i')-old;toast('Dados atualizados'+(di?' · '+(di>0?'+':'')+fmt(di)+' inscritos':''))}}).catch(()=>{})},180000);
+setInterval(rel,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rel()});
+
+function ingest(d){
+  D=d;hist=d.history||[];ALL=[];rel();
   for(const e of d.editais)for(const r of e.rows){
     const o={ed:e.n,code:e.code,short:e.short,edLabel:e.code.slice(-2)+' · '+e.short,v:r[0],i:r[1],u:r[2],c:r[3],t:r[4],tn:turnoN(r[4])};
     o.cv=o.v?o.i/o.v:0;o.nivel=nivel(e.n,o.c);o.tipo=tipo(o.u);o.sit=sitOf(o);o.search=norm(o.u+' '+o.c+' '+o.short);ALL.push(o)}
   const I=sum(ALL,'i'),V=sum(ALL,'v');
-  $('headline').textContent=fmt(I)+' inscritos para '+fmt(V)+' vagas';
+  $('headline').innerHTML='<span id="hI"></span> inscritos para <span id="hV"></span> vagas';
+  $('hI')._v=window._lI||0;$('hV')._v=window._lV||0;countTo($('hI'),I,fmt,1300);countTo($('hV'),V,fmt,1300);window._lI=I;window._lV=V;
   const top=group(ALL,'edLabel').sort((a,b)=>b.i-a.i)[0],te=ALL.find(r=>r.edLabel===top.k);
   $('sub').textContent=f1(I/V)+' candidatos por vaga nos 10 editais de ingresso 2027.1. O edital '+te.code.slice(-2)+' ('+te.short.toLowerCase()+') reúne '+pct(top.i/I)+' das inscrições.';
+}
+function init(d){
+  ingest(d);document.body.classList.remove('loading');
+  document.querySelectorAll('.dash .card').forEach((c,i)=>c.style.setProperty('--o',Math.min(i,12)));
 
   const host=$('filters');
   for(const dim of DIMS){
@@ -454,13 +523,14 @@ function init(d){
   makeDD($('sortBox'),{label:'Ordenar por',single:true,options:()=>TS.map(([v,l])=>({value:v,label:l})),isOn:v=>sortK===v,toggle:v=>{sortK=v},clear:()=>{},text:()=>({text:TS.find(x=>x[0]===sortK)[1]}),after:()=>{limit=50;renderTable();DD.forEach(label)}});
   $('more').onclick=()=>{limit+=100;renderTable()};
   update(true);
-  new ResizeObserver(()=>drawHist()).observe($('histBox'));
+  let rw=0;new ResizeObserver(e=>{const w=Math.round(e[0].contentRect.width);if(w!==rw){rw=w;drawHist()}}).observe($('histBox'));
 }
 
 let R=[];
 function update(first){
   if(!first)limit=50;
   for(const o of DD){label(o);if(!o.pan.hidden&&!o.cfg.single){const i=document.activeElement?.dataset?.i;paint(o);if(i!=null)o.list.querySelector(`[data-i="${i}"]`)?.focus()}}
+  const hs=histSeries();
   R=filtered();const I=sum(R,'i'),V=sum(R,'v'),act=DIMS.some(d=>F[d.k].size)||Q;
   const ch=[];for(const d of DIMS)for(const v of F[d.k])ch.push(`<button type="button" class="chip" data-ck="${d.k}" data-cv="${esc(v)}" aria-label="Remover filtro ${esc(d.label)}: ${esc(v)}">${esc(d.label)}: <b>${esc(v)}</b><span aria-hidden="true">×</span></button>`);
   if(Q)ch.push(`<button type="button" class="chip" data-ck="q">Busca: <b>${esc($('fQ').value)}</b><span aria-hidden="true">×</span></button>`);
@@ -468,12 +538,11 @@ function update(first){
   $('chips').innerHTML=ch.length?ch.join('')+'<button type="button" class="clear" id="clr">Limpar tudo</button>':'';
   /* KPIs */
   const low=R.filter(r=>r.i<r.v);
-  $('kIns').textContent=fmt(I);$('kVag').textContent=fmt(V);$('kCv').textContent=f1(V?I/V:0);$('kOf').textContent=fmt(R.length);$('kLow').textContent=fmt(low.length);
+  countTo($('kIns'),I,fmt);countTo($('kVag'),V,fmt);countTo($('kCv'),V?I/V:0,f1);countTo($('kOf'),R.length,fmt);countTo($('kLow'),low.length,fmt);spark(hs);
   $('kVagD').textContent=act?pct(V/sum(ALL,'v'))+' do total':'em todos os editais';
   $('kCvD').textContent=act?'geral: '+f1(sum(ALL,'i')/sum(ALL,'v')):'todos os editais juntos';
   $('kOfD').textContent=plural(new Set(R.map(r=>r.u)).size,'unidade','unidades')+' · '+plural(new Set(R.map(r=>r.c)).size,'curso','cursos');
   $('kLowD').textContent=R.length?'menos inscritos que vagas · '+pct(low.length/R.length):'';
-  const hs=histSeries();
   if(hs.length>1){const a=hs[hs.length-2],b=hs[hs.length-1],di=b.y-a.y;$('kInsD').textContent=(di>=0?'+':'')+fmt(di)+' desde '+new Date(a.d+'T12:00').toLocaleDateString('pt-BR');$('kInsD').classList.toggle('up',di>0)}
   else{$('kInsD').textContent=act?pct(I/sum(ALL,'i'))+' do total':'primeira leitura';$('kInsD').classList.remove('up')}
 
@@ -489,16 +558,17 @@ function update(first){
   $('cNivel').innerHTML=gn.length?gn.map(g=>row(g.k,f1(g.cv)+' cand./vaga',[{v:g.i,cls:'s1',label:fmt(g.i)},{v:g.v,cls:'s2',label:fmt(g.v)}],mn,tipOf(g.k,[fmt(g.i)+' inscritos',fmt(g.v)+' vagas',plural(g.n,'oferta','ofertas')]),'nivel',g.k)).join(''):none;
   /* roscas */
   const gt=group(R,'tn').sort((a,b)=>TURNOS.indexOf(a.k)-TURNOS.indexOf(b.k));
-  donut($('dTurno'),gt.map(g=>({k:g.k,v:g.i,col:TCOL[g.k]||'var(--gr)',tip:[fmt(g.i)+' inscritos ('+(I?pct(g.i/I):'0%')+')',fmt(g.v)+' vagas',f1(g.cv)+' candidatos por vaga']})),fmt(I),'inscritos','t');
+  donut($('dTurno'),gt.map(g=>({k:g.k,v:g.i,col:TCOL[g.k]||'var(--gr)',tip:[fmt(g.i)+' inscritos ('+(I?pct(g.i/I):'0%')+')',fmt(g.v)+' vagas',f1(g.cv)+' candidatos por vaga']})),I,'inscritos','t');
   const gs=SIT.map(k=>{const x=R.filter(r=>r.sit===k);return{k,v:x.length,col:SCOL[k],tip:[plural(x.length,'oferta','ofertas'),fmt(sum(x,'i'))+' inscritos',fmt(sum(x,'v'))+' vagas']}});
-  donut($('dSit'),gs,fmt(R.length),R.length===1?'oferta':'ofertas','sit');
-  drawUnCu();drawOf();drawHist();renderTable();
+  donut($('dSit'),gs,R.length,R.length===1?'oferta':'ofertas','sit');
+  ['cEd','cCv','cNivel'].forEach(id=>grow($(id)));
+  drawUnCu();drawOf();histAnim=true;drawHist();renderTable();
 }
 function drawUnCu(){
   for(const [el,key,fk,meta,a,b] of [['cUni','u','u','unMeta','unidade','unidades'],['cCur','c','c','cuMeta','curso','cursos']]){
     const g=sortBy(group(R,key),srt[fk==='u'?'un':'cu']),m=Math.max(1,...g.map(x=>Math.max(x.i,x.v)));
     $(meta).textContent=plural(g.length,a,b)+' · role para ver todos';
-    $(el).innerHTML=g.length?g.map(x=>row(x.k,f1(x.cv)+' cand./vaga · '+plural(x.n,'oferta','ofertas'),[{v:x.i,cls:'s1',label:fmt(x.i)},{v:x.v,cls:'s2',label:fmt(x.v)}],m,tipOf(x.k,[fmt(x.i)+' inscritos',fmt(x.v)+' vagas',f1(x.cv)+' candidatos por vaga']),fk,x.k)).join(''):none;
+    $(el).innerHTML=g.length?g.map(x=>row(x.k,f1(x.cv)+' cand./vaga · '+plural(x.n,'oferta','ofertas'),[{v:x.i,cls:'s1',label:fmt(x.i)},{v:x.v,cls:'s2',label:fmt(x.v)}],m,tipOf(x.k,[fmt(x.i)+' inscritos',fmt(x.v)+' vagas',f1(x.cv)+' candidatos por vaga']),fk,x.k)).join(''):none;grow($(el));
   }
   DD.forEach(label);
 }
@@ -506,7 +576,7 @@ function drawOf(){
   const list=sortBy([...R],srt.of,'c'),cap=capOf(R.map(r=>r.cv));
   $('ofMeta').textContent='candidatos por vaga · '+plural(list.length,'oferta','ofertas')+(list.some(r=>r.cv>cap)?' · barra cheia acima de '+f1(cap):'');
   $('cOf').innerHTML=list.length?list.map(r=>row(r.c+' · '+r.tn,r.u+' · edital '+r.code.slice(-2),[{v:r.cv,cls:r.cv<1?'g':r.cv>cap?'over':'s1',label:f1(r.cv)+` <small>${fmt(r.i)} p/ ${fmt(r.v)} vagas</small>`}],cap,
-    tipOf(r.c+' · '+r.t,[r.u,'Edital '+r.code+' · '+r.nivel,fmt(r.i)+' inscritos para '+fmt(r.v)+' vagas',f1(r.cv)+' candidatos por vaga']))).join(''):none;
+    tipOf(r.c+' · '+r.t,[r.u,'Edital '+r.code+' · '+r.nivel,fmt(r.i)+' inscritos para '+fmt(r.v)+' vagas',f1(r.cv)+' candidatos por vaga']))).join(''):none;grow($('cOf'));
   DD.forEach(label);
 }
 document.addEventListener('click',e=>{
@@ -521,8 +591,9 @@ function renderTable(){
   const cap=capOf(f.map(r=>r.cv)),one=Math.min(1,1/cap)*100;
   $('cvRef').textContent=f.some(r=>r.cv>cap)?'barra cheia acima de '+f1(cap):'';
   const cell=r=>{const p=Math.min(1,r.cv/cap)*100;
-    return `<td class="cvc" title="${esc(fmt(r.i)+' inscritos para '+fmt(r.v)+' vagas')}"><span class="mb"><b>${f1(r.cv)}</b><span class="mt"><i class="${r.cv<1?'g':r.cv>cap?'over':''}" style="width:${Math.max(p,r.cv>0?2:0)}%"></i><u style="left:${one}%"></u></span></span></td>`};
+    return `<td class="cvc" title="${esc(fmt(r.i)+' inscritos para '+fmt(r.v)+' vagas')}"><span class="mb"><b>${f1(r.cv)}</b><span class="mt"><i class="${r.cv<1?'g':r.cv>cap?'over':''}" style="--w:${Math.max(p,r.cv>0?2:0)}%"></i><u style="left:${one}%"></u></span></span></td>`};
   $('tb').innerHTML=f.slice(0,limit).map(r=>`<tr class="${r.i<r.v?'lowr':''}"><td>${esc(r.code.slice(-2))}</td><td>${esc(r.nivel)}</td><td>${esc(r.u)}</td><td>${esc(r.c)}</td><td>${esc(r.t)}</td><td class="n">${fmt(r.v)}</td><td class="n">${fmt(r.i)}</td>${cell(r)}</tr>`).join('')||'<tr><td colspan="8" class="nodata">Nenhuma oferta com esses filtros.</td></tr>';
+  grow($('tb'));
   $('more').hidden=f.length<=limit;$('more').textContent='Mostrar mais ('+fmt(f.length-limit)+' restantes)';
 }
 
@@ -531,6 +602,11 @@ function histSeries(){
   const eds=F.ed.size?[...F.ed].map(l=>l.slice(0,2)):null;
   return hist.map(x=>({d:x.date,y:Object.entries(x.t).reduce((a,[k,v])=>a+(!eds||eds.includes(k)?v[1]:0),0)}));
 }
+let histAnim=true;
+function spark(pts){const s=$('spark');if(!s)return;if(pts.length<2){s.innerHTML='';return}
+  const w=120,h=36,lo=Math.min(...pts.map(p=>p.y)),hi=Math.max(...pts.map(p=>p.y)),X=i=>i*(w-4)/(pts.length-1)+2,Y=v=>h-3-(h-6)*(hi===lo?.5:(v-lo)/(hi-lo));
+  const d=pts.map((p,i)=>X(i).toFixed(1)+','+Y(p.y).toFixed(1)).join(' ');
+  s.innerHTML=`<polyline points="${d}" pathLength="1" class="draw"/><circle cx="${X(pts.length-1)}" cy="${Y(pts[pts.length-1].y)}" r="3"/>`}
 function drawHist(){
   const svg=$('hist'),box=$('histBox');if(!D)return;
   const other=DIMS.some(d=>d.k!=='ed'&&F[d.k].size)||Q;
@@ -545,11 +621,12 @@ function drawHist(){
   let g='';for(let k=0;k<=4;k++){const v=y0+(y1-y0)*k/4;g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P.l-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
   const step=Math.max(1,Math.ceil(pts.length/Math.max(2,Math.floor((Wd-P.l)/64))));
   pts.forEach((p,i)=>{if(i%step===0||i===pts.length-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${p.d.slice(8)}/${p.d.slice(5,7)}</text>`});
-  g+=`<path d="M${pts.map((p,i)=>X(i)+','+Y(p.y)).join('L')}L${X(pts.length-1)},${H-P.b}L${P.l},${H-P.b}Z" fill="var(--s1)" opacity=".1"/><polyline fill="none" stroke="var(--s1)" stroke-width="2.5" points="${pts.map((p,i)=>X(i)+','+Y(p.y)).join(' ')}"/>`;
+  g+=`<path d="M${pts.map((p,i)=>X(i)+','+Y(p.y)).join('L')}L${X(pts.length-1)},${H-P.b}L${P.l},${H-P.b}Z" fill="url(#hg)" class="${histAnim?'fadein':''}"/><polyline class="${histAnim?'draw':''}" pathLength="1" fill="none" stroke="var(--s1)" stroke-width="2.5" points="${pts.map((p,i)=>X(i)+','+Y(p.y)).join(' ')}"/>`;
   const every=Math.max(1,Math.ceil(pts.length/Math.max(2,Math.floor((Wd-P.l)/90))));
-  g+=pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="5" fill="var(--s1)" stroke="var(--card)" stroke-width="2"/>`+((i%every===0||i===pts.length-1)?`<text class="lab" x="${X(i)}" y="${Y(p.y)-11}" text-anchor="${i===0?'start':i===pts.length-1?'end':'middle'}">${fmt(p.y)}</text>`:'')
+  g='<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s1)" stop-opacity=".28"/><stop offset="1" stop-color="var(--s1)" stop-opacity="0"/></linearGradient></defs>'+g;
+  g+=pts.map((p,i)=>`<circle style="--d:${i}" class="${histAnim?'pop':''}" cx="${X(i)}" cy="${Y(p.y)}" r="5" fill="var(--s1)" stroke="var(--card)" stroke-width="2"/>`+((i%every===0||i===pts.length-1)?`<text class="lab" x="${X(i)}" y="${Y(p.y)-11}" text-anchor="${i===0?'start':i===pts.length-1?'end':'middle'}">${fmt(p.y)}</text>`:'')
     +`<rect x="${X(i)-16}" y="${P.t}" width="32" height="${H-P.t-P.b}" fill="transparent" data-tip="${esc('<b>'+new Date(p.d+'T12:00').toLocaleDateString('pt-BR')+'</b>'+fmt(p.y)+' inscritos'+(i?'<br>'+(p.y-pts[i-1].y>=0?'+':'')+fmt(p.y-pts[i-1].y)+' no dia':''))}"/>`).join('');
-  svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);svg.innerHTML=g;
+  svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);svg.innerHTML=g;histAnim=false;
 }
 }
 </script>
