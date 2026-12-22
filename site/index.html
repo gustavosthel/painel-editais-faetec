@@ -68,7 +68,7 @@ body{background:radial-gradient(1200px 500px at 85% -120px,light-dark(#dfe8ff,#1
 @media(max-width:900px){.hl{grid-template-columns:1fr}}
 </style>
 <header class="hero"><div class="wrap">
-<div class="bar0"><b><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1.2"/><rect x="10" y="7" width="4" height="14" rx="1.2"/><rect x="17" y="3" width="4" height="18" rx="1.2"/></svg>FAETEC · Ingresso 2027.1</b><span class="live"><i aria-hidden="true"></i><span id="upd">Carregando dados…</span></span></div>
+<div class="bar0"><b id="brandBox"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1.2"/><rect x="10" y="7" width="4" height="14" rx="1.2"/><rect x="17" y="3" width="4" height="18" rx="1.2"/></svg><span id="brand">FAETEC · Ingresso 2027.1</span></b><span class="live"><i aria-hidden="true"></i><span id="upd">Carregando dados…</span></span></div>
 <div class="hl"><h1 id="headline">Inscrições nos editais de ingresso 2027.1</h1><p id="sub">Inscritos e vagas dos 10 editais, por unidade, curso e turno.</p></div>
 </div></header>
 
@@ -204,6 +204,12 @@ body{background:radial-gradient(1200px 500px at 85% -120px,light-dark(#dfe8ff,#1
 <style>
 .dash{display:grid;gap:18px;margin:18px 0 0;grid-template-columns:minmax(0,1fr);
 grid-template-areas:"kpi" "ed" "cv" "ni" "tu" "si" "un" "cu" "of" "ev" "tb"}
+@media(min-width:760px){.unit .dash{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.unit .dash{grid-template-areas:none!important}
+.unit .dash > section.card{grid-area:auto!important}
+.unit .dash > .kp,.unit .dash > section.full,.unit #evolucao,.unit #ofertas{grid-area:auto!important;grid-column:1/-1!important}
+.unit #evolucao{--mh:0}.unit #histBox{min-height:300px}
+.dash > [hidden]{display:none!important}
 @media(min-width:760px){.dash{grid-template-columns:repeat(2,minmax(0,1fr));
 grid-template-areas:"kpi kpi" "ed ed" "cv ni" "tu si" "un cu" "of of" "ev ev" "tb tb"}}
 @media(min-width:1180px){.dash{grid-template-columns:repeat(12,minmax(0,1fr));
@@ -363,6 +369,7 @@ button.hr{cursor:pointer}button.hr:hover{background:var(--track)}
 <style>
 .thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px;margin-bottom:12px}
 .thead .dd{width:230px}
+#sortBox{flex:0 1 230px}
 .thead h2{font-size:19px;margin:0;font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
@@ -385,7 +392,7 @@ tr.lowr .mb b{color:var(--warn)}
 .tl i{display:inline-block;width:14px;height:10px;border-radius:3px}
 .tl .kb{background:var(--s1)}.tl .kg{background:var(--gr)}.tl .kt{width:2px;height:14px;background:var(--ink);opacity:.55;border-radius:0}
 .more{margin-top:14px;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
-@media(max-width:600px){.stack td.n{text-align:start}td.cvc{width:auto}.mb{grid-template-columns:3.2em minmax(0,9em)}.thead .dd{width:100%}}
+@media(max-width:600px){#sortBox{flex:1 1 100%}.stack td.n{text-align:start}td.cvc{width:auto}.mb{grid-template-columns:3.2em minmax(0,9em)}.thead .dd{width:100%}}
 </style>
 <section class="card" id="ofertas" style="grid-area:tb">
 <div class="thead"><div><h2>Todas as ofertas</h2><p class="count" id="count"></p><p class="count tl"><span class="k"><i class="kb"></i>candidatos por vaga</span><span class="k"><i class="kg"></i>menos de 1 por vaga</span><span class="k"><i class="kt"></i>1 candidato por vaga</span><span id="cvRef"></span></p></div><div id="sortBox"></div></div>
@@ -433,6 +440,8 @@ const sitOf=r=>r.i===0?SIT[2]:r.i<r.v?SIT[1]:SIT[0];
 
 /* ---------- estado ---------- */
 let D,ALL=[],F={},Q='',sortK='i-',limit=50,hist=[],srt={un:'i-',cu:'i-',of:'cv-'};
+/* link só de uma unidade: ?u=<nome-da-unidade> carrega unidades/<nome>.json */
+const UNIT=(new URLSearchParams(location.search).get('u')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
 const DIMS=[
   {k:'ed',label:'Edital',get:r=>r.edLabel,order:r=>r.ed},
   {k:'nivel',label:'Nível de ensino',get:r=>r.nivel,order:r=>NIVEIS.indexOf(r.nivel)},
@@ -589,7 +598,8 @@ function donut(el,parts,center,centerSub,fk){
 }
 
 /* ---------- carga ---------- */
-const getData=()=>fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const DATA_URL=UNIT?'unidades/'+UNIT+'.json':'data.json';
+const getData=()=>fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 getData().then(init).catch(()=>{$('upd').textContent='Não foi possível carregar os dados.';document.body.classList.remove('loading')});
 
 function rel(){if(!D)return;const t=new Date(D.updated),m=Math.round((Date.now()-t)/60000);
@@ -612,9 +622,14 @@ function ingest(d){
   $('hI')._v=window._lI||0;$('hV')._v=window._lV||0;countTo($('hI'),I,fmt,1300);countTo($('hV'),V,fmt,1300);window._lI=I;window._lV=V;
   const top=group(ALL,'edLabel').sort((a,b)=>b.i-a.i)[0],te=ALL.find(r=>r.edLabel===top.k);
   $('sub').textContent=f1(I/V)+' candidatos por vaga nos 10 editais de ingresso 2027.1. O edital '+te.code.slice(-2)+' ('+te.short.toLowerCase()+') reúne '+pct(top.i/I)+' das inscrições.';
+  if(UNIT){const nm=d.unit||ALL[0]?.u||'';document.title=nm+' · Inscrições 2027.1';$('brand').textContent='FAETEC · Ingresso 2027.1 · '+nm;
+    const nc=new Set(ALL.map(r=>r.c)).size;
+    $('sub').textContent=ALL.length===1?f1(I/V)+' candidatos por vaga em '+ALL[0].c+' ('+ALL[0].t.split(',')[0].toLowerCase()+'), edital '+ALL[0].code+'.'
+      :f1(I/V)+' candidatos por vaga em '+plural(ALL.length,'oferta','ofertas')+' de '+plural(nc,'curso','cursos')+' da unidade.'}
 }
 function init(d){
   ingest(d);document.body.classList.remove('loading');
+  if(UNIT)unitLayout();
   document.querySelectorAll('.dash .card').forEach((c,i)=>c.style.setProperty('--o',Math.min(i,12)));
 
   const host=$('filters');
@@ -657,8 +672,8 @@ function update(first){
   /* KPIs */
   const low=R.filter(r=>r.i<r.v);
   countTo($('kIns'),I,fmt);countTo($('kVag'),V,fmt);countTo($('kCv'),V?I/V:0,f1);countTo($('kOf'),R.length,fmt);countTo($('kLow'),low.length,fmt);spark(hs);
-  $('kVagD').textContent=act?pct(V/sum(ALL,'v'))+' do total':'em todos os editais';
-  $('kCvD').textContent=act?'geral: '+f1(sum(ALL,'i')/sum(ALL,'v')):'todos os editais juntos';
+  $('kVagD').textContent=act?pct(V/sum(ALL,'v'))+' do total':UNIT?'na unidade':'em todos os editais';
+  $('kCvD').textContent=act?'geral: '+f1(sum(ALL,'i')/sum(ALL,'v')):UNIT?'na unidade':'todos os editais juntos';
   $('kOfD').textContent=plural(new Set(R.map(r=>r.u)).size,'unidade','unidades')+' · '+plural(new Set(R.map(r=>r.c)).size,'curso','cursos');
   $('kLowD').textContent=R.length?'menos inscritos que vagas · '+pct(low.length/R.length):'';
   if(hs.length>1){const a=hs[hs.length-2],b=hs[hs.length-1],di=b.y-a.y;$('kInsD').textContent=(di>=0?'+':'')+fmt(di)+' desde '+new Date(a.d+'T12:00').toLocaleDateString('pt-BR');$('kInsD').classList.toggle('up',di>0)}
@@ -715,6 +730,18 @@ function renderTable(){
   $('more').hidden=f.length<=limit;$('more').textContent='Mostrar mais ('+fmt(f.length-limit)+' restantes)';
 }
 
+/* página de uma unidade só: some o que não tem comparação (uma categoria só) */
+function unitLayout(){
+  document.body.classList.add('unit');
+  const n=k=>new Set(ALL.map(r=>r[k])).size;
+  const show={'por-edital':n('edLabel')>1,'concorrencia':n('edLabel')>1,'nivel':n('nivel')>1,'turnos':n('tn')>1,'situacao':n('sit')>1,'unidades':false,'cursos':n('c')>1,'oferta':ALL.length>1};
+  for(const [id,v] of Object.entries(show))if(!v)$(id).hidden=true;
+  for(let i=DIMS.length-1;i>=0;i--){const k=DIMS[i].k;if(k==='u'||new Set(ALL.map(DIMS[i].get)).size<2)DIMS.splice(i,1)}
+  if(!DIMS.length||ALL.length<2)$('fbar').hidden=true;
+  if(ALL.length<2){$('sortBox').hidden=true;document.querySelector('#ofertas .tl').hidden=true}
+  const vis=[...document.querySelectorAll('.dash > section.card')].filter(c=>!c.hidden&&!['evolucao','ofertas'].includes(c.id));
+  vis.forEach((c,i)=>c.classList.toggle('full',vis.length%2===1&&i===vis.length-1));
+}
 /* histórico: só dá para filtrar por edital (é o que fica gravado por dia) */
 function histSeries(){
   const eds=F.ed.size?[...F.ed].map(l=>l.slice(0,2)):null;
